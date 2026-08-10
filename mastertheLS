@@ -1,1 +1,1 @@
-ls -A -I .* -m -t -p
+ls -A -I .* -m -t -p | tr -d ' '
