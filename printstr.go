@@ -14,5 +14,5 @@ func PrintStr(s string) {
 			z01.PrintRune(rune(s[ch]))
 		}
 	}
-	z01.PrintRune('\n')
+	//z01.PrintRune('\n')
 }
