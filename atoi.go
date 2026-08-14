@@ -1,6 +1,9 @@
 package piscine
 
 func Atoi(s string) int {
+	if len(s) == 0 {
+		return 0
+	}
 	SToI := 0
 	Digit := 0
 	var IsNegative bool = false
