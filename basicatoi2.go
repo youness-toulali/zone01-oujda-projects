@@ -7,6 +7,8 @@ func BasicAtoi2(s string) int {
 		if s[i] <= '9' && s[i] >= '0' {
 			Digit = int(s[i] - 48)
 			SToInt = (SToInt * 10) + Digit
+		} else {
+			return 0
 		}
 	}
 	return SToInt
