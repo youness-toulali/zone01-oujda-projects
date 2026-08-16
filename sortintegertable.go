@@ -10,6 +10,5 @@ func SortIntegerTable(table []int) {
 				table[i], table[j] = table[j], table[i]
 			}
 		}
-
 	}
 }
