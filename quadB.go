@@ -10,24 +10,24 @@ func QuadB(x, y int) {
 	Char1 := '/'
 	Char2 := '\\'
 
-	for col := 1; col <= y; col++ {
+	for row := 1; row <= y; row++ {
 
-		if col == y && col > 1 {
+		if row == y && row > 1 {
 			Char1 = '\\'
 			Char2 = '/'
 		}
 
-		for row := 1; row <= x; row++ {
-			if col == 1 || col == y {
-				if row == 1 {
+		for col := 1; col <= x; col++ {
+			if row == 1 || row == y {
+				if col == 1 {
 					z01.PrintRune(Char1)
-				} else if row == x {
+				} else if col == x {
 					z01.PrintRune(Char2)
 				} else {
 					z01.PrintRune('*')
 				}
 			} else {
-				if row == 1 || row == x {
+				if col == 1 || col == x {
 					z01.PrintRune('*')
 				} else {
 					z01.PrintRune(' ')
