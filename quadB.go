@@ -3,7 +3,6 @@ package piscine
 import "github.com/01-edu/z01"
 
 func QuadB(x, y int) {
-
 	if x < 1 || y < 1 {
 		return
 	}
