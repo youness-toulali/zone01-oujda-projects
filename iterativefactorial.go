@@ -5,6 +5,8 @@ func IterativeFactorial(nb int) int {
 		return 0
 	} else if nb == 1 {
 		return 1
+	} else if nb > 20 {
+		nb = 20
 	}
 
 	Factorial := nb
