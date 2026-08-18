@@ -2,7 +2,7 @@ package piscine
 
 func FindNextPrime(nb int) int {
 	if nb < 2 {
-		return 0
+		return 2
 	}
 	IsPrime := true
 	for num := 2; num < nb; num++ {
