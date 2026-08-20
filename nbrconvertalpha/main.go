@@ -33,4 +33,5 @@ func main() {
 			Num = 0
 		}
 	}
+	z01.PrintRune('\n')
 }
