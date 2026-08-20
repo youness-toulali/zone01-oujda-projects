@@ -11,4 +11,5 @@ func main() {
 	for i := 0; i < len(Arg); i++ {
 		z01.PrintRune(rune(Arg[i]))
 	}
+	z01.PrintRune('\n')
 }
