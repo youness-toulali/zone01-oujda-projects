@@ -12,10 +12,10 @@ func main() {
 		return
 	}
 	Num := 0
-	Difference := 96
+	Difference := 0
 	StartIndex := 1
 	if Args[1] == "--upper" {
-		Difference = 64
+		Difference = 32
 		StartIndex++
 	}
 	for i := StartIndex; i < len(Args); i++ {
@@ -25,8 +25,8 @@ func main() {
 			for _, v := range Args[i] {
 				Num = Num*10 + int(v-48)
 			}
-			if Num >= 1 && Num <= 74 {
-				z01.PrintRune(rune(Num + Difference))
+			if Num >= 1 && Num <= 26+Difference {
+				z01.PrintRune(rune(Num + 96 - Difference))
 			} else {
 				z01.PrintRune(' ')
 			}
