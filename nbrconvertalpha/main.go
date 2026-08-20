@@ -13,10 +13,12 @@ func main() {
 	}
 	Num := 0
 	Difference := 96
+	StartIndex := 1
 	if Args[1] == "--upper" {
 		Difference = 64
+		StartIndex++
 	}
-	for i := 1; i < len(Args); i++ {
+	for i := StartIndex; i < len(Args); i++ {
 		if len(Args[i]) > 2 || len(Args[i]) == 0 {
 			z01.PrintRune(' ')
 		} else {
