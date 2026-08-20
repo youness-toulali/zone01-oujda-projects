@@ -8,8 +8,9 @@ import (
 
 func main() {
 	Arg := os.Args[0]
-	for i := 2; i < len(Arg); i++ {
-		z01.PrintRune(rune(Arg[i]))
+	sliceArg := []rune(Arg)
+	for i := 2; i < len(sliceArg); i++ {
+		z01.PrintRune(rune(sliceArg[i]))
 	}
 	z01.PrintRune('\n')
 }
