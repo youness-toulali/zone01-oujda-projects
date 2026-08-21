@@ -5,11 +5,9 @@ func Split(s, sep string) []string {
 	if len(s) < 1 || len(s) < len(sep) {
 		return slcSplit
 	}
-
 	strWord := ""
 	SepFound := false
 	sIndex := 0
-
 	for sIndex < len(s)-len(sep) {
 		SepFound = true
 		for j := 0; j < len(sep); j++ {
@@ -30,7 +28,6 @@ func Split(s, sep string) []string {
 		}
 	}
 	strWord += s[len(s)-len(sep):]
-    
 	slcSplit = append(slcSplit, strWord)
 	return slcSplit
 }
