@@ -29,7 +29,7 @@ func Split(s, sep string) []string {
 			}
 		}
 	}
-	strWord = s[sIndex-len(sep):]
+	strWord += s[sIndex-len(sep):]
 	slcSplit = append(slcSplit, strWord)
 	return slcSplit
 }
