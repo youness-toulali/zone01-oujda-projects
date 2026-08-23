@@ -1,4 +1,3 @@
-package soduku
 package main
 
 import (
@@ -49,11 +48,13 @@ func IsValidSodukuRows(Matrix [9][9]byte) bool {
 }
 
 func IsValidSodukuCols(Matrix [9][9]byte) bool {
-	for i, v := range Matrix {
-		for j := 0; j < len(v); j++ {
-			if v[i] != 0 && Matrix[j][i] != 0 {
-				if v[i] == Matrix[j][i] && i != j {
-					return false
+	for i := 0; i < 9; i++ {
+		for j := 0; j < 9; j++ {
+			for k := j + 1; k < 9; k++ {
+				if Matrix[j][i] != 0 && Matrix[k][i] != 0 {
+					if Matrix[j][i] == Matrix[k][i] && k != j {
+						return false
+					}
 				}
 			}
 		}
@@ -92,54 +93,56 @@ func ScanSodukuRowsAndCols(Matrix *[9][9]byte) {
 	}
 }
 
-func IsValidBox(Matrix [9][9]byte) bool {
+func IsValidBox(Matrix [9][9]byte, Row int, Col int, nb byte) bool {
 
-	for rowBox := 0; rowBox < 9; rowBox += 3 {
-		for i := 0; i < 9; i += 3 {
-			for j := 0; j < 2; j++ {
-				for k := 0; k < 2; k++ {
-					if Matrix[rowBox][i] == Matrix[j+1+i][k+1+i] && Matrix[rowBox][i] != 0 {
-						return false
-					}
-				}
+	RowStrt, ColStrt := 0, 0
+
+	RowStrt = (Row / 3) * 3
+	ColStrt = (Col / 3) * 3
+
+	for row := 0; row <= 2; row++ {
+		for col := 0; col <= 2; col++ {
+			if nb == Matrix[RowStrt+row][ColStrt+col] {
+				return false
 			}
 		}
 	}
+
 	return true
 }
 
-func FillSoduku(Matrix [9][9]byte, Num byte) [9][9]byte {
-	var TempMatrix [9][9]byte
-	//var OriginalMatrix [9][9]byte
-	TempMatrix = Matrix
-	//OriginalMatrix = Matrix
-	if Num > 9 {
-		Num = 1
-	}
+func FillSoduku(Matrix [9][9]byte) ([9][9]byte, bool) {
 	ValidCols := false
 	ValidRows := false
 	ValidBox := false
 	for i, v := range Matrix {
 		for j := 0; j < 9; j++ {
-			for nb := 1; nb <= 9; nb++ {
-				if v[j] != 0 {
-					break
+			if v[j] == 0 {
+				for nb := byte(1); nb <= 9; nb++ {
+					Matrix[i][j] = nb
+					ValidCols = IsValidSodukuCols(Matrix)
+					if ValidCols {
+						ValidRows = IsValidSodukuRows(Matrix)
+						if ValidRows {
+							Matrix[i][j] = 0
+							ValidBox = IsValidBox(Matrix, i, j, nb)
+							if ValidBox == true {
+								Matrix[i][j] = byte(nb)
+								aMatrix, Result := FillSoduku(Matrix)
+								if Result {
+									return aMatrix, true
+								}
+							}
+						}
+					}
+					Matrix[i][j] = 0
 				}
-				Matrix[i][j] = byte(nb)
-				ValidCols = IsValidSodukuCols(Matrix)
-				ValidRows = IsValidSodukuRows(Matrix)
-				ValidBox = IsValidBox(Matrix)
-				if ValidCols && ValidRows && ValidBox {
-					TempMatrix[i][j] = byte(nb)
-					break
-				} //else if nb == 9 {
-				//TempMatrix[i][j] = 0
-				//}
+				return Matrix, false
 
 			}
 		}
 	}
-	return TempMatrix
+	return Matrix, true
 }
 
 func StartSoduku() {
@@ -166,12 +169,15 @@ func StartSoduku() {
 		fmt.Println("Error")
 		return
 	}
-	SodukuTable = FillSoduku(SodukuTable, 0)
+	IsSodukuFilled := false
+	SodukuTable, IsSodukuFilled = FillSoduku(SodukuTable)
+	if IsSodukuFilled == false {
+		fmt.Println(" soduku filled wrong ")
+	}
 
 	PrintSoduku(SodukuTable)
 }
 
 func main() {
 	StartSoduku()
-
 }
