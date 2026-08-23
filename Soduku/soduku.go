@@ -30,14 +30,14 @@ func ConvertSlcStrToMatrix(SlcStr []string) [9][9]byte {
 }
 
 func IsValidSodukuRows(Matrix [9][9]byte) bool {
-	for _, v := range Matrix {
-		for j := 0; j < len(v); j++ {
-			for k := j + 1; k < len(v); k++ {
-				if v[j] == 0 {
+	for i := 0; i < 9; i++ {
+		for j := 0; j < 9; j++ {
+			for k := j + 1; k < 9; k++ {
+				if Matrix[i][j] == 0 {
 					break
 				}
-				if v[k] != 0 {
-					if v[j] == v[k] {
+				if Matrix[i][k] != 0 {
+					if Matrix[i][j] == Matrix[i][k] {
 						return false
 					}
 				}
@@ -51,7 +51,10 @@ func IsValidSodukuCols(Matrix [9][9]byte) bool {
 	for i := 0; i < 9; i++ {
 		for j := 0; j < 9; j++ {
 			for k := j + 1; k < 9; k++ {
-				if Matrix[j][i] != 0 && Matrix[k][i] != 0 {
+				if Matrix[j][i] == 0 {
+					break
+				}
+				if Matrix[k][i] != 0 {
 					if Matrix[j][i] == Matrix[k][i] && k != j {
 						return false
 					}
@@ -83,14 +86,6 @@ func IsValidSodukuStrings(slcStr []string) bool {
 		}
 	}
 	return true
-}
-
-func ScanSodukuRowsAndCols(Matrix *[9][9]byte) {
-	for _, v := range Matrix {
-		for j := 0; j < len(v); j++ {
-
-		}
-	}
 }
 
 func IsValidBox(Matrix [9][9]byte, Row int, Col int, nb byte) bool {
@@ -138,7 +133,6 @@ func FillSoduku(Matrix [9][9]byte) ([9][9]byte, bool) {
 					Matrix[i][j] = 0
 				}
 				return Matrix, false
-
 			}
 		}
 	}
