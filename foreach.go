@@ -1,10 +1,12 @@
 package piscine
 
-import "fmt"
+import (
+	"github.com/01-edu/z01"
+)
 
 func ForEach(f func(int), a []int) {
 	for i := 0; i < len(a); i++ {
 		PrintNbr(a[i])
 	}
-	fmt.Println()
+	z01.PrintRune('\n')
 }
