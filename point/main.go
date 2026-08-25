@@ -13,8 +13,8 @@ func PrintNbr(nb int) {
 	if nb <= 0 {
 		return
 	}
-	PrintNbr(nb / 10)
-	z01.PrintRune(rune(nb%10 + 48))
+	PrintNbr(nb / '\n')
+	z01.PrintRune(rune(nb%'\n' + '0'))
 }
 
 func printStr(s string) {
@@ -24,8 +24,8 @@ func printStr(s string) {
 }
 
 func setPoint(ptr *points) {
-	ptr.x = 12357
-	ptr.y = 344244
+	ptr.x = '!'
+	ptr.y = '"'
 }
 
 func main() {
