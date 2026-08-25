@@ -89,12 +89,9 @@ func IsValidSodukuStrings(slcStr []string) bool {
 }
 
 func IsValidBox(Matrix [9][9]byte, Row int, Col int, nb byte) bool {
-
 	RowStrt, ColStrt := 0, 0
-
 	RowStrt = (Row / 3) * 3
 	ColStrt = (Col / 3) * 3
-
 	for row := 0; row <= 2; row++ {
 		for col := 0; col <= 2; col++ {
 			if nb == Matrix[RowStrt+row][ColStrt+col] {
@@ -102,7 +99,6 @@ func IsValidBox(Matrix [9][9]byte, Row int, Col int, nb byte) bool {
 			}
 		}
 	}
-
 	return true
 }
 
@@ -142,7 +138,6 @@ func FillSoduku(Matrix [9][9]byte) ([9][9]byte, bool) {
 func StartSoduku() {
 	Args := os.Args
 	SodukuStrings := Args[1:]
-
 	if !IsValidSodukuStrings(SodukuStrings) {
 		fmt.Println("Error")
 		return
@@ -151,7 +146,6 @@ func StartSoduku() {
 		fmt.Println("Error")
 		return
 	}
-
 	var SodukuTable [9][9]byte
 	SodukuTable = ConvertSlcStrToMatrix(SodukuStrings)
 
@@ -168,7 +162,6 @@ func StartSoduku() {
 	if IsSodukuFilled == false {
 		fmt.Println(" soduku filled wrong ")
 	}
-
 	PrintSoduku(SodukuTable)
 }
 
