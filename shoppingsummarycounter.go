@@ -31,9 +31,11 @@ func CountWordInStr(s string, word string) int {
 func ShoppingSummaryCounter(str string) map[string]int {
 	aMap := make(map[string]int)
 	if len(str) < 1 {
-		return nil
+		aMap[""] = 1
+		return aMap
 	} else if str == " " {
 		aMap[""] = 2
+		return aMap
 	}
 	word := ""
 	for _, c := range str {
