@@ -49,5 +49,9 @@ func ShoppingSummaryCounter(str string) map[string]int {
 	if aMap[word] == 0 {
 		aMap[word] = CountWordInStr(str, word)
 	}
+	word = ""
+	if aMap[word] == 0 {
+		aMap[word] = 1
+	}
 	return aMap
 }
