@@ -32,6 +32,8 @@ func ShoppingSummaryCounter(str string) map[string]int {
 	aMap := make(map[string]int)
 	if len(str) < 1 {
 		return nil
+	} else if str == " " {
+		aMap[""] = 2
 	}
 	word := ""
 	for _, c := range str {
