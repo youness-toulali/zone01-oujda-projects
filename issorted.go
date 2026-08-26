@@ -6,11 +6,9 @@ func IsSorted(f func(a, b int) int, a []int) bool {
 	}
 	nb := 0
 	for i := 1; i < len(a); i++ {
-		if (a[i] < 0 && a[i-1] < 0) || (a[i] > 0 && a[i-1] > 0) {
-			nb = f(a[i], a[i-1])
-			if nb < 0 {
-				return false
-			}
+		nb = f(a[i], a[i-1])
+		if nb < 0 {
+			return false
 		}
 	}
 	return true
