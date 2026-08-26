@@ -3,6 +3,8 @@ package main
 import (
 	"fmt"
 	"os"
+
+	"github.com/01-edu/z01"
 )
 
 func OperatorName(op string) string {
@@ -24,6 +26,20 @@ func StrToInt(str string) int {
 		Num = Num*10 + int(byte(r)-48)
 	}
 	return Num
+}
+
+func IntToStr(nb int) string {
+	Str := string(rune(nb%10 + 48))
+	if nb <= 9 {
+		return Str
+	}
+	return IntToStr(nb/10) + Str
+}
+
+func PrinStr(str string) {
+	for _, r := range str {
+		z01.PrintRune(r)
+	}
 }
 
 func Calcule(a, b int, op string) int {
@@ -57,7 +73,8 @@ func doop() {
 		}
 	}
 	Result := Calcule(StrToInt(Args[0]), StrToInt(Args[2]), Args[1])
-	fmt.Println(Result)
+	PrinStr(IntToStr(Result))
+	z01.PrintRune('\n')
 }
 
 func main() {
