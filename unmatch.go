@@ -4,6 +4,7 @@ func Unmatch(a []int) int {
 	IsMatch := true
 	Counter := 0
 	for i, n := range a {
+		Counter = 0
 		IsMatch = false
 		for j := 0; j < len(a); j++ {
 			if n == a[j] && i != j {
