@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"os"
 
 	"github.com/01-edu/z01"
@@ -68,7 +67,7 @@ func doop() {
 	} else if StrToInt(Args[2]) == 0 {
 		OpName := OperatorName(Args[1])
 		if OpName == "division" || OpName == "modulo" {
-			fmt.Printf("No %s by 0\n", OpName)
+			PrinStr("No " + OpName + " by 0\n")
 			return
 		}
 	}
