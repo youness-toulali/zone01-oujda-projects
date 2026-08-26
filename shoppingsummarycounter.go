@@ -48,13 +48,8 @@ func ShoppingSummaryCounter(str string) map[string]int {
 			word = ""
 		}
 	}
-	if word != "" {
-		if aMap[word] == 0 {
-			aMap[word] = CountWordInStr(str, word)
-		}
-	}
-	if len(aMap) == 1 {
-		aMap[""] = 1
+	if aMap[word] == 0 {
+		aMap[word] = CountWordInStr(str, word)
 	}
 	return aMap
 }
