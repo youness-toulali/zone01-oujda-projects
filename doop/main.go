@@ -58,7 +58,6 @@ func doop() {
 	}
 	Result := Calcule(StrToInt(Args[0]), StrToInt(Args[2]), Args[1])
 	fmt.Println(Result)
-
 }
 
 func main() {
