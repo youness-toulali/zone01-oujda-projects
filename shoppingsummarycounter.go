@@ -18,11 +18,6 @@ func StrWords(s string) []string {
 }
 
 func CountWordInStr(s string, word string) int {
-	if s == " " {
-		return 2
-	} else if s == "" {
-		return 1
-	}
 	slcStr := StrWords(s)
 	Counter := 0
 	for _, w := range slcStr {
@@ -35,6 +30,9 @@ func CountWordInStr(s string, word string) int {
 
 func ShoppingSummaryCounter(str string) map[string]int {
 	aMap := make(map[string]int)
+	if len(str) < 1 {
+		return nil
+	}
 	word := ""
 	for _, c := range str {
 		if c != ' ' {
@@ -46,12 +44,11 @@ func ShoppingSummaryCounter(str string) map[string]int {
 			word = ""
 		}
 	}
-	if aMap[word] == 0 {
-		aMap[word] = CountWordInStr(str, word)
+	if word != "" {
+		if aMap[word] == 0 {
+			aMap[word] = CountWordInStr(str, word)
+		}
 	}
-	word = ""
-	if aMap[word] == 0 {
-		aMap[word] = 1
-	}
+
 	return aMap
 }
