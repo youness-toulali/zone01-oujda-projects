@@ -5,7 +5,7 @@ func IsSorted(f func(a, b int) int, a []int) bool {
 		return true
 	}
 	for i := 1; i < len(a); i++ {
-		if f(a[i], a[i-1]) == a[i-1] {
+		if f(a[i], a[i-1]) <= 0 {
 			return false
 		}
 	}
