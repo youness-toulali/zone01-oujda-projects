@@ -6,7 +6,10 @@ func DescendComb() {
 	for i := 9; i >= 0; i-- {
 		for j := 9; j >= 1; j-- {
 			for k := i; k >= 0; k-- {
-				for l := i - 1; l >= 0; l-- {
+				for l := 8; l >= 0; l-- {
+					if i <= k && j <= l {
+						continue
+					}
 					z01.PrintRune(rune(i + '0'))
 					z01.PrintRune(rune(j + '0'))
 					z01.PrintRune(' ')
