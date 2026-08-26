@@ -20,6 +20,8 @@ func StrWords(s string) []string {
 func CountWordInStr(s string, word string) int {
 	if s == " " {
 		return 2
+	} else if s == "" {
+		return 1
 	}
 	slcStr := StrWords(s)
 	Counter := 0
