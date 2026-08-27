@@ -46,15 +46,15 @@ func IntToStr(nb int) string {
 
 func Calcule(a, b int, op string) int {
 	switch op {
-	case "+":
+	case "+", "\"+\"":
 		return a + b
-	case "-":
+	case "-", "\"-\"":
 		return a - b
-	case "*":
+	case "*", "\"*\"":
 		return a * b
-	case "/":
+	case "/", "\"/\"":
 		return a / b
-	case "%":
+	case "%", "\"%\"":
 		return a % b
 	}
 	return 0
