@@ -6,9 +6,6 @@ type Door struct {
 	state bool
 }
 
-const CLOSE = false
-const OPEN = true
-
 func PrintStr(s string) {
 	for _, r := range s {
 		z01.PrintRune(r)
@@ -50,3 +47,6 @@ func main() {
 		CloseDoor(door)
 	}
 }
+
+const CLOSE = false
+const OPEN = true
