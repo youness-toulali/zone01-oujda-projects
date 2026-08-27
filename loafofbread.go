@@ -8,12 +8,10 @@ func LoafOfBread(str string) string {
 	}
 	strS := ""
 	Counter := 0
-	index := 0
 	for _, r := range str {
 		Counter++
 		if Counter == 6 {
 			strS += " "
-			index = len(strS)
 			Counter = 0
 		} else {
 			if r == ' ' {
@@ -23,17 +21,24 @@ func LoafOfBread(str string) string {
 			strS += string(r)
 		}
 	}
-	IsSpace := true
-	for i := index; i < len(strS); i++ {
-		if strS[i] != ' ' {
-			IsSpace = false
-		}
-	}
 	str2 := ""
-	if IsSpace {
-		for i := 0; i < index; i++ {
-			str2 += string(strS[i])
+	word := ""
+	if strS[len(strS)-1] == ' ' {
+		for _, r := range strS {
+			if r != ' ' {
+				word += string(r)
+			} else {
+				if word != "" {
+					if len(str2) > 0 {
+						str2 += " "
+					}
+					str2 = str2 + word
+				}
+				word = ""
+			}
 		}
+	} else {
+		return strS + "\n"
 	}
-	return strS + "\n"
+	return str2 + "\n"
 }
