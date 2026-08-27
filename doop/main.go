@@ -37,11 +37,16 @@ func StrToInt(str string) int {
 }
 
 func IntToStr(nb int) string {
+	strSign := ""
+	if nb < 0 {
+		nb *= -1
+		strSign = "-"
+	}
 	Str := string(rune(nb%10 + 48))
 	if nb <= 9 {
 		return Str
 	}
-	return IntToStr(nb/10) + Str
+	return strSign + IntToStr(nb/10) + Str
 }
 
 func Calcule(a, b int, op string) int {
