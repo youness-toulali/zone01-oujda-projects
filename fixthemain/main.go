@@ -49,4 +49,5 @@ func main() {
 }
 
 const CLOSE = false
+
 const OPEN = true
