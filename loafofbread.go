@@ -22,7 +22,7 @@ func LoafOfBread(str string) string {
 		}
 	}
 	if len(strS) == 0 {
-		return "Invalid Output\n"
+		return "\n"
 	}
 	str2 := ""
 	word := ""
