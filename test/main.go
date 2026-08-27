@@ -7,5 +7,5 @@ import (
 )
 
 func main() {
-	fmt.Println(piscine.ReverseMenuIndex([]string{"starters", "drinks", "mains", "desserts"}))
+	fmt.Println(piscine.ReverseMenuIndex([]string{"starters", "drinks", " ", "mains", "desserts"}))
 }

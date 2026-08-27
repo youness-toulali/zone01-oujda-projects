@@ -74,6 +74,9 @@ func doop() {
 		return
 	}
 	Result := Calcule(StrToInt(Args[0]), StrToInt(Args[2]), Args[1])
+	if Result > 9223372036854775807 || Result < -9223372036854775808 {
+		return
+	}
 	ResultStr := IntToStr(Result)
 	os.Stdout.Write([]byte(ResultStr + "\n"))
 }
