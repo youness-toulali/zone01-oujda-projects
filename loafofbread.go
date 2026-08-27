@@ -21,6 +21,9 @@ func LoafOfBread(str string) string {
 			strS += string(r)
 		}
 	}
+	if len(strS) == 0 {
+		return "Invalid Output\n"
+	}
 	str2 := ""
 	word := ""
 	if strS[len(strS)-1] == ' ' {
