@@ -34,7 +34,6 @@ func LoafOfBread(str string) string {
 		for i := 0; i < index; i++ {
 			str2 += string(strS[i])
 		}
-
 	}
 	return strS + "\n"
 }
