@@ -1,7 +1,6 @@
 package main
 
 import (
-	"io"
 	"os"
 )
 
@@ -60,13 +59,13 @@ func doop() {
 	} else if StrToInt(Args[2]) == 0 {
 		OpName := OperatorName(Args[1])
 		if OpName == "division" || OpName == "modulo" {
-			PrinStr("No " + OpName + " by 0\n")
+			os.Stdout.Write([]byte("No " + OpName + " by 0\n"))
 			return
 		}
 	}
 	Result := Calcule(StrToInt(Args[0]), StrToInt(Args[2]), Args[1])
 	ResultStr := IntToStr(Result)
-	io.WriteString(os.Stdout, ResultStr+"\n")
+	os.Stdout.Write([]byte(ResultStr + "\n"))
 }
 
 func main() {
