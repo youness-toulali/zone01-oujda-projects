@@ -38,7 +38,6 @@ func main() {
 	door := &Door{}
 	OpenDoor(door)
 	if IsDoorClose(door) {
-		OpenDoor(door)
 	}
 	if IsDoorOpen(*door) {
 		CloseDoor(door)
