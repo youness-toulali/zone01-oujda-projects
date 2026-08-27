@@ -23,13 +23,17 @@ func IsOpCorrect(op string) bool {
 
 func StrToInt(str string) int {
 	Num := 0
+	IsNegative := 1
+	if str[0] == '-' {
+		IsNegative = -1
+	}
 	for _, r := range str {
 		if r < '0' || r > '9' {
 			continue
 		}
 		Num = Num*10 + int(byte(r)-48)
 	}
-	return Num
+	return Num * IsNegative
 }
 
 func IntToStr(nb int) string {
