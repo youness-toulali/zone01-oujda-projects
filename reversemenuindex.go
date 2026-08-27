@@ -3,9 +3,9 @@ package piscine
 func ReverseMenuIndex(menu []string) []string {
 	i := len(menu) - 1
 	Count := 0
-	slc := menu
+	slc := make([]string, len(menu))
 	for i > Count {
-		slc[Count], slc[i] = slc[i], slc[Count]
+		slc[Count], slc[i] = menu[i], menu[Count]
 		Count++
 		i--
 	}
