@@ -8,10 +8,12 @@ func LoafOfBread(str string) string {
 	}
 	strS := ""
 	Counter := 0
-	for _, r := range str {
+	for i, r := range str {
 		Counter++
 		if Counter == 6 {
-			strS += " "
+			if i < len(str)-1 {
+				strS += " "
+			}
 			Counter = 0
 		} else {
 			if r == ' ' {
@@ -20,7 +22,6 @@ func LoafOfBread(str string) string {
 			}
 			strS += string(r)
 		}
-
 	}
 	return strS + "\n"
 }
