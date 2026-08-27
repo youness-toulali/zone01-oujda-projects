@@ -14,6 +14,13 @@ func OperatorName(op string) string {
 	return ""
 }
 
+func IsOpCorrect(op string) bool {
+	if op != "+" && op != "-" && op != "/" && op != "%" && op != "*" {
+		return false
+	}
+	return true
+}
+
 func StrToInt(str string) int {
 	Num := 0
 	for _, r := range str {
@@ -62,6 +69,9 @@ func doop() {
 			os.Stdout.Write([]byte("No " + OpName + " by 0\n"))
 			return
 		}
+	}
+	if !IsOpCorrect(Args[1]) {
+		return
 	}
 	Result := Calcule(StrToInt(Args[0]), StrToInt(Args[2]), Args[1])
 	ResultStr := IntToStr(Result)
