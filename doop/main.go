@@ -1,9 +1,8 @@
 package main
 
 import (
+	"io"
 	"os"
-
-	"github.com/01-edu/z01"
 )
 
 func OperatorName(op string) string {
@@ -33,12 +32,6 @@ func IntToStr(nb int) string {
 		return Str
 	}
 	return IntToStr(nb/10) + Str
-}
-
-func PrinStr(str string) {
-	for _, r := range str {
-		z01.PrintRune(r)
-	}
 }
 
 func Calcule(a, b int, op string) int {
@@ -72,8 +65,8 @@ func doop() {
 		}
 	}
 	Result := Calcule(StrToInt(Args[0]), StrToInt(Args[2]), Args[1])
-	PrinStr(IntToStr(Result))
-	z01.PrintRune('\n')
+	ResultStr := IntToStr(Result)
+	io.WriteString(os.Stdout, ResultStr+"\n")
 }
 
 func main() {
