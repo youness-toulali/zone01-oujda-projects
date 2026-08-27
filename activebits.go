@@ -1,11 +1,12 @@
 package piscine
 
 func ActiveBits(n int) int {
-	i := 1
 	Count := 0
-	for i <= n {
-		i *= 2
-		Count++
+	for n > 0 {
+		if n&1 == 1 {
+			Count++
+		}
+		n = n >> 1
 	}
 	return Count
 }
