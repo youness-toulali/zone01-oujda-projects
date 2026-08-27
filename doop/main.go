@@ -33,7 +33,7 @@ func StrToInt(str string) int {
 		}
 		Num = Num*10 + int(byte(r)-48)
 	}
-	return Num * IsNegative
+	return (Num * IsNegative)
 }
 
 func IntToStr(nb int) string {
@@ -77,12 +77,12 @@ func doop() {
 	if !IsOpCorrect(Args[1]) {
 		return
 	}
-	Result := Calcule(StrToInt(Args[0]), StrToInt(Args[2]), Args[1])
 	if StrToInt(Args[0]) >= 9223372036854775807 || StrToInt(Args[0]) <= -9223372036854775808 {
 		return
 	} else if StrToInt(Args[2]) >= 9223372036854775807 || StrToInt(Args[2]) <= -9223372036854775808 {
 		return
 	}
+	Result := Calcule(StrToInt(Args[0]), StrToInt(Args[2]), Args[1])
 	ResultStr := IntToStr(Result)
 	os.Stdout.Write([]byte(ResultStr + "\n"))
 }
