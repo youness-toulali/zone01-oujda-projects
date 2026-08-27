@@ -1,8 +1,10 @@
 package main
 
-import "piscine"
+import (
+	"fmt"
+	"piscine"
+)
 
 func main() {
-	a := []int{1, 2, 3, 4, 5, 6}
-	piscine.ForEach(piscine.PrintNbr, a)
+	fmt.Println(piscine.ReverseMenuIndex([]string{"starters", "drinks", "mains", "desserts"}))
 }
