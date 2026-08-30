@@ -30,7 +30,7 @@ func getQuadName(str string, x int, y int) []string {
 	}
 	quadsNames := []string{"quadA", "quadB", "quadC", "quadD", "quadE"}
 	slc := []string{}
-	quadsForms := []string{"o-o| |o-o", "/**\\* *\\**/", "ABAB BCBC", "ABCB BABC", "ABCB BCBA"}
+	quadsForms := []string{"o-o| |o-o", "/*\\* *\\*/", "ABAB BCBC", "ABCB BABC", "ABCB BCBA"}
 	IsValidForm := true
 
 	Col := 0
@@ -73,9 +73,11 @@ func getQuadName(str string, x int, y int) []string {
 		}
 		if IsValidForm {
 			slc = append(slc, quadsNames[i])
+			if quadsNames[i] == "quadA" || quadsNames[i] == "quadB" {
+				return slc
+			}
 		}
 	}
-
 	return slc
 }
 
