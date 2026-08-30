@@ -28,7 +28,6 @@ func getQuadName(str string, x int, y int) []string {
 	if len(str) < 1 {
 		return nil
 	}
-
 	quadsNames := []string{"quadA", "quadB", "quadC", "quadD", "quadE"}
 	slc := []string{}
 	quadsForms := []string{"o-o| |o-o", "/**\\* *\\**/", "ABAB BCBC", "ABCB BABC", "ABCB BCBA"}
@@ -55,7 +54,7 @@ func getQuadName(str string, x int, y int) []string {
 			}
 
 			if Col == 0 {
-				if str[j] != quadsForms[i][0+Indx] {
+				if str[j] != quadsForms[i][Indx] {
 					IsValidForm = false
 					break
 				}
@@ -71,7 +70,6 @@ func getQuadName(str string, x int, y int) []string {
 				}
 			}
 			Col++
-			fmt.Println(Col)
 		}
 		if IsValidForm {
 			slc = append(slc, quadsNames[i])
@@ -89,12 +87,22 @@ func quadChecker() {
 	strRslt := string(str)
 	Width := getStdinWidth(strRslt)
 	Height := getStdinHeight(strRslt)
-	slcQuadesNames := getQuadName(strRslt, Width, Height)
-	for _, s := range slcQuadesNames {
-		fmt.Printf("[%s] ", s)
-		fmt.Printf("[%v] [%v]\n", Width, Height)
+	if Width < 1 || Height < 1 {
+		return
 	}
-
+	slcQuadesNames := getQuadName(strRslt, Width, Height)
+	if len(slcQuadesNames) < 1 {
+		fmt.Println("Not a quad function")
+		return
+	}
+	for i, s := range slcQuadesNames {
+		if i > 0 {
+			fmt.Printf(" || ")
+		}
+		fmt.Printf("[%s] ", s)
+		fmt.Printf("[%v] [%v]", Width, Height)
+	}
+	fmt.Println()
 }
 
 func main() {
