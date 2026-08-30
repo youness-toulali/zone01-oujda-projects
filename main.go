@@ -58,7 +58,7 @@ func getQuadName(str string, x int, y int) []string {
 					IsValidForm = false
 					break
 				}
-			} else if Col == 1 {
+			} else if Col == 1 && Col != x-1 {
 				if str[j] != quadsForms[i][1+Indx] {
 					IsValidForm = false
 					break
@@ -84,12 +84,14 @@ func getQuadName(str string, x int, y int) []string {
 func quadChecker() {
 	str, err := io.ReadAll(os.Stdin)
 	if err != nil {
+		fmt.Println("Not a quad function")
 		return
 	}
 	strRslt := string(str)
 	Width := getStdinWidth(strRslt)
 	Height := getStdinHeight(strRslt)
 	if Width < 1 || Height < 1 {
+		fmt.Println("Not a quad function")
 		return
 	}
 	slcQuadesNames := getQuadName(strRslt, Width, Height)
