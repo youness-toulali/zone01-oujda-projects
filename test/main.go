@@ -7,7 +7,13 @@ import (
 )
 
 func main() {
-	fmt.Print(piscine.LoafOfBread("deliciousbread"))
-	fmt.Print(piscine.LoafOfBread("This is a loaf of brea "))
-	fmt.Print(piscine.LoafOfBread("loaf"))
+	link := &piscine.List{}
+	link2 := &piscine.List{}
+
+	piscine.ListPushBack(link, "three")
+	piscine.ListPushBack(link, 3)
+	piscine.ListPushBack(link, "1")
+
+	fmt.Println(piscine.ListLast(link))
+	fmt.Println(piscine.ListLast(link2))
 }
