@@ -41,12 +41,10 @@ func IsValidPlace(mtrx [8][8]bool, row byte, col byte) bool {
 	}
 
 	for i := Strt; i < Limit; i++ {
-		//for j := byte(0); j < 8; j++ {
 		if mtrx[i][ColIndx] == true {
 			return false
 		}
 		ColIndx++
-		//}
 	}
 	return true
 }
