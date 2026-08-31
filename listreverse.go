@@ -1,7 +1,7 @@
 package piscine
 
 func ListReverse(l *List) {
-	if l == nil {
+	if l.Head == nil {
 		return
 	}
 	var e []interface{}
