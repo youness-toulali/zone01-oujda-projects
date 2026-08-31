@@ -18,7 +18,7 @@ func ListSize(l *List) int {
 	CurrentNode := l.Head
 	for CurrentNode.Next != nil {
 		Count++
-		CurrentNode = l.Head.Next
+		CurrentNode = CurrentNode.Next
 	}
 	return Count
 }
