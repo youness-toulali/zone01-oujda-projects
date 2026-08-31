@@ -1,6 +1,9 @@
 package piscine
 
 func ListReverse(l *List) {
+	if l == nil {
+		return
+	}
 	var e []interface{}
 	CurrentNode := l.Head
 	for CurrentNode != nil {
