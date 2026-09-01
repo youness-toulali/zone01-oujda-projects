@@ -5,12 +5,12 @@ type TreeNode struct {
 	Data                string
 }
 
-func BTreeInsertData(root *TreeNode, data string) {
+func BTreeInsertData(root *TreeNode, data string) *TreeNode {
 	newNode := &TreeNode{Data: data}
 	if root.Data > newNode.Data {
 		if root.Left == nil {
 			root.Left = newNode
-			return
+			return root
 		}
 		if root.Left.Data > newNode.Data {
 			root.Left.Left = newNode
@@ -20,7 +20,7 @@ func BTreeInsertData(root *TreeNode, data string) {
 	} else {
 		if root.Right == nil {
 			root.Right = newNode
-			return
+			return root
 		}
 		if root.Right.Data > newNode.Data {
 			root.Right.Left = newNode
@@ -28,4 +28,5 @@ func BTreeInsertData(root *TreeNode, data string) {
 			root.Right.Right = newNode
 		}
 	}
+	return root
 }
