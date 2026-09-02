@@ -18,5 +18,5 @@ func BTreeSearchItem(root *TreeNode, elem string) *TreeNode {
 			CurrentNode = CurrentNode.Right
 		}
 	}
-	return nil
+	return root
 }
