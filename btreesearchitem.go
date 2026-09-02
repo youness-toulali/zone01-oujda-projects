@@ -2,7 +2,7 @@ package piscine
 
 func BTreeSearchItem(root *TreeNode, elem string) *TreeNode {
 	if root == nil {
-		return root
+		return nil
 	}
 	CurrentNode := root
 	for CurrentNode != nil {
@@ -15,5 +15,5 @@ func BTreeSearchItem(root *TreeNode, elem string) *TreeNode {
 			CurrentNode = CurrentNode.Right
 		}
 	}
-	return root
+	return nil
 }
