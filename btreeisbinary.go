@@ -4,7 +4,7 @@ func BTreeIsBinary(root *TreeNode) bool {
 	if root == nil {
 		return true
 	}
-	BTreeIsBinary(root.Right)
+	RightNode := BTreeIsBinary(root.Right)
 	node := root.Right
 	node2 := root.Left
 	if node != nil && node2 != nil {
@@ -12,7 +12,7 @@ func BTreeIsBinary(root *TreeNode) bool {
 			return false
 		}
 	}
-	BTreeIsBinary(root.Left)
+	LeftNode := BTreeIsBinary(root.Left)
 	node = root.Right
 	node2 = root.Left
 	if node != nil && node2 != nil {
@@ -20,5 +20,5 @@ func BTreeIsBinary(root *TreeNode) bool {
 			return false
 		}
 	}
-	return true
+	return RightNode && LeftNode
 }
