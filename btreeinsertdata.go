@@ -9,15 +9,17 @@ func BTreeInsertData(root *TreeNode, data string) *TreeNode {
 	newNode := &TreeNode{Data: data}
 
 	LastNode := root.Left
-	PrevNode := LastNode
+	PrevNode := root
 
 	if root.Data > newNode.Data {
 		if root.Left == nil {
+			newNode.Parent = PrevNode
 			root.Left = newNode
 			return root
 		}
 	} else {
 		if root.Right == nil {
+			newNode.Parent = PrevNode
 			root.Right = newNode
 			return root
 		}
