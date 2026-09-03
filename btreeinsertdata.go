@@ -7,7 +7,10 @@ type TreeNode struct {
 
 func BTreeInsertData(root *TreeNode, data string) *TreeNode {
 	newNode := &TreeNode{Data: data}
-
+	if root == nil {
+		root = newNode
+		return root
+	}
 	LastNode := root.Left
 	PrevNode := root
 	newNode.Parent = PrevNode
