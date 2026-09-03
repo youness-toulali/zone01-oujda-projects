@@ -6,12 +6,17 @@ func BTreeTransplant(root, node, rplc *TreeNode) *TreeNode {
 	}
 	node1 := BTreeTransplant(root.Left, node, rplc)
 	node2 := BTreeTransplant(root.Right, node, rplc)
-	if node1 == node {
-		node1.Data = rplc.Data
-		return root
-	} else if node2 == node {
-		node2.Data = rplc.Data
-		return root
+	if node1 != nil {
+		if node1 == node {
+			*node1 = *rplc
+			return root
+		}
+	}
+	if node2 != nil {
+		if node2 == node {
+			*node2 = *rplc
+			return root
+		}
 	}
 	return root
 }
