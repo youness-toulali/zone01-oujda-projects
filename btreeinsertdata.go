@@ -32,6 +32,7 @@ func BTreeInsertData(root *TreeNode, data string) *TreeNode {
 			LastNode = LastNode.Right
 		}
 	}
+	newNode.Parent = PrevNode
 	if PrevNode.Data > newNode.Data {
 		PrevNode.Left = newNode
 	} else {
