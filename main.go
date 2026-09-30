@@ -109,13 +109,11 @@ func JoinWithFilter(strs []string, sep, Filter string) string {
 	}
 	return str
 }
-
 func ModifyPrevWords(f func(s string) string, slcStr []string, from, to int) {
 	for i := from; i < to; i++ {
 		slcStr[i] = f(slcStr[i])
 	}
 }
-
 func IsStrIn(str string, slcIn []string) bool {
 	for _, s := range slcIn {
 		if s == str {
@@ -172,11 +170,10 @@ func ManipulateSlcString(slcString []string) string {
 	NextWordNum := ""
 	RepWith := ":##:"
 	from := 0
-
-	for i := 1; i < len(slcString); i++ {
-		PrevWord = slcString[i-1]
-		CurrWord = slcString[i]
+	for i, s := range slcString {
+		CurrWord = s
 		if IsStrIn(CurrWord, slc2Options) {
+			slcResult[i] = RepWith
 			if i >= len(slcString)-1 {
 				break
 			}
@@ -188,7 +185,6 @@ func ManipulateSlcString(slcString []string) string {
 					if j < len(NextWord)-1 {
 						slcResult[i+1] = NextWord[j+1:]
 					} else {
-						//NextWord = ""
 						slcResult[i+1] = RepWith
 					}
 					break
@@ -205,17 +201,19 @@ func ManipulateSlcString(slcString []string) string {
 				from = 0
 			}
 		} else if CurrWord == "a" || CurrWord == "A" {
-			if i == len(slcString)-1 {
-				break
-			}
 			NextWord = slcString[i+1]
 			if IsRuneIn(rune(NextWord[0]), slcVowels) {
 				slcResult[i] += "n"
-				continue
 			}
+			continue
 		} else if !IsStrIn(CurrWord, slc1Options) {
 			continue
 		}
+		slcResult[i] = RepWith
+		if i == 0 {
+			continue
+		}
+		PrevWord = slcString[i-1]
 		switch CurrWord {
 		case "(cap)":
 			slcResult[i-1] = Capitalize(PrevWord)
@@ -242,13 +240,11 @@ func ManipulateSlcString(slcString []string) string {
 		case "(low,":
 			ModifyPrevWords(ToLower, slcResult, from, i)
 		}
-		slcResult[i] = RepWith
 	}
 	strResult := JoinWithFilter(slcResult, " ", RepWith)
 	strResult = FormatStrPunctuations(strResult)
 	return strResult
 }
-
 func GoReloaded() {
 	Args := os.Args[1:]
 	if len(Args) != 2 {
@@ -262,7 +258,6 @@ func GoReloaded() {
 	DataResult := ManipulateSlcString(slcData)
 	os.WriteFile("result.txt", []byte(DataResult), 0644)
 }
-
 func main() {
 	GoReloaded()
 }
