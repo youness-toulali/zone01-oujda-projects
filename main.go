@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"strconv"
+	"strings"
 )
 
 func ToLower(s string) string {
@@ -123,19 +124,55 @@ func IsStrIn(str string, slcIn []string) bool {
 	}
 	return false
 }
-
+func IsRuneIn(aRune rune, slcIn []rune) bool {
+	for _, r := range slcIn {
+		if r == aRune {
+			return true
+		}
+	}
+	return false
+}
+func FormatStrPunctuations(s string) string {
+	strResult := ""
+	strTemp := ""
+	slcPunctuations := []rune{',', '.', '!', '?', ':', ';'}
+	for i, r := range s {
+		if r == ' ' {
+			strTemp += string(r)
+			continue
+		}
+		if IsRuneIn(r, slcPunctuations) {
+			strResult += string(r)
+			strTemp = ""
+			if i+1 < len(s) {
+				if !IsRuneIn(rune(s[i+1]), slcPunctuations) {
+					if s[i+1] != ' ' {
+						strResult += " "
+					}
+				}
+			}
+		} else {
+			strResult += strTemp + string(r)
+			strTemp = ""
+		}
+	}
+	return strResult
+}
 func ManipulateSlcString(slcString []string) string {
 	if len(slcString) < 1 {
 		return ""
 	}
 	slc1Options := []string{"(cap)", "(up)", "(low)", "(hex)", "(bin)"}
 	slc2Options := []string{"(cap,", "(up,", "(low,"}
+	slcVowels := []rune{'a', 'e', 'i', 'o', 'u'}
 	slcResult := []string(slcString)
 	PrevWord := ""
 	CurrWord := ""
 	NextWord := ""
+	NextWordNum := ""
 	RepWith := ":##:"
 	from := 0
+
 	for i := 1; i < len(slcString); i++ {
 		PrevWord = slcString[i-1]
 		CurrWord = slcString[i]
@@ -144,8 +181,22 @@ func ManipulateSlcString(slcString []string) string {
 				break
 			}
 			NextWord = slcString[i+1]
-			NextWord = NextWord[:len(NextWord)-1]
-			n, err := strconv.Atoi(NextWord)
+			NextWordNum = ""
+			j := 0
+			for j < len(NextWord) {
+				if NextWord[j] == ')' {
+					if j < len(NextWord)-1 {
+						slcResult[i+1] = NextWord[j+1:]
+					} else {
+						//NextWord = ""
+						slcResult[i+1] = RepWith
+					}
+					break
+				}
+				NextWordNum += string(NextWord[j])
+				j++
+			}
+			n, err := strconv.Atoi(NextWordNum)
 			if err != nil {
 				continue
 			}
@@ -153,7 +204,15 @@ func ManipulateSlcString(slcString []string) string {
 			if from < 0 {
 				from = 0
 			}
-			slcResult[i+1] = RepWith
+		} else if CurrWord == "a" || CurrWord == "A" {
+			if i == len(slcString)-1 {
+				break
+			}
+			NextWord = slcString[i+1]
+			if IsRuneIn(rune(NextWord[0]), slcVowels) {
+				slcResult[i] += "n"
+				continue
+			}
 		} else if !IsStrIn(CurrWord, slc1Options) {
 			continue
 		}
@@ -165,16 +224,16 @@ func ManipulateSlcString(slcString []string) string {
 		case "(low)":
 			slcResult[i-1] = ToLower(PrevWord)
 		case "(hex)":
-			Num, err := strconv.ParseInt(PrevWord, 10, 64)
+			Hex, err := strconv.ParseInt(strings.TrimSpace(PrevWord), 16, 64)
 			if err == nil {
-				hex := strconv.FormatInt(Num, 16)
-				slcResult[i-1] = hex
+				Num := strconv.FormatInt(Hex, 10)
+				slcResult[i-1] = Num
 			}
 		case "(bin)":
-			Num, err := strconv.ParseInt(PrevWord, 2, 64)
+			bin, err := strconv.ParseInt(PrevWord, 2, 64)
 			if err == nil {
-				bin := strconv.FormatInt(Num, 2)
-				slcResult[i-1] = bin
+				Num := strconv.FormatInt(bin, 10)
+				slcResult[i-1] = Num
 			}
 		case "(cap,":
 			ModifyPrevWords(Capitalize, slcResult, from, i)
@@ -185,7 +244,9 @@ func ManipulateSlcString(slcString []string) string {
 		}
 		slcResult[i] = RepWith
 	}
-	return JoinWithFilter(slcResult, " ", RepWith)
+	strResult := JoinWithFilter(slcResult, " ", RepWith)
+	strResult = FormatStrPunctuations(strResult)
+	return strResult
 }
 
 func GoReloaded() {
@@ -197,8 +258,8 @@ func GoReloaded() {
 	if ReadFileErr != nil {
 		return
 	}
-	Data := Split(string(FileContent), " ")
-	DataResult := ManipulateSlcString(Data)
+	slcData := Split(string(FileContent), " ")
+	DataResult := ManipulateSlcString(slcData)
 	os.WriteFile("result.txt", []byte(DataResult), 0644)
 }
 
