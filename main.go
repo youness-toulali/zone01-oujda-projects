@@ -97,11 +97,13 @@ func Join(strs []string, sep string) string {
 }
 func JoinWithFilter(strs []string, sep, Filter string) string {
 	str := ""
+	space := ""
 	for i := 0; i < len(strs)-1; i++ {
 		if strs[i] == Filter {
 			continue
 		}
-		str += strs[i] + sep
+		str += space + strs[i]
+		space = " "
 	}
 	LastWord := strs[len(strs)-1]
 	if LastWord != Filter {
@@ -122,6 +124,9 @@ func IsStrIn(str string, slcIn []string) bool {
 	}
 	return false
 }
+func ManipulateWord(str string, slcIn []string) bool {
+	return false
+}
 func IsRuneIn(aRune rune, slcIn []rune) bool {
 	for _, r := range slcIn {
 		if r == aRune {
@@ -130,7 +135,7 @@ func IsRuneIn(aRune rune, slcIn []rune) bool {
 	}
 	return false
 }
-func FormatStrPunctuations(s string) string {
+func StrPunctuationsFormat(s string) string {
 	strResult := ""
 	strTemp := ""
 	slcPunctuations := []rune{',', '.', '!', '?', ':', ';'}
@@ -156,6 +161,14 @@ func FormatStrPunctuations(s string) string {
 	}
 	return strResult
 }
+func IsStrContainsOnly(str string, slcRunes []rune) bool {
+	for _, r := range str {
+		if !IsRuneIn(r, slcRunes) {
+			return false
+		}
+	}
+	return true
+}
 func ManipulateSlcString(slcString []string) string {
 	if len(slcString) < 1 {
 		return ""
@@ -164,6 +177,7 @@ func ManipulateSlcString(slcString []string) string {
 	slc1Options := []string{"(cap)", "(up)", "(low)", "(hex)", "(bin)", RepWith}
 	slc2Options := []string{"(cap,", "(up,", "(low,"}
 	slcVowels := []rune{'a', 'e', 'i', 'o', 'u'}
+	slcPunctuations := []rune{',', '.', '!', '?', ':', ';'}
 	slcResult := []string(slcString)
 	PrevWord := ""
 	CurrWord := ""
@@ -171,6 +185,7 @@ func ManipulateSlcString(slcString []string) string {
 	NextWordNum := ""
 	from := 0
 	Index := 0
+	CountPunctuations := 0
 	for i, s := range slcString {
 		if s == RepWith {
 			continue
@@ -211,16 +226,22 @@ func ManipulateSlcString(slcString []string) string {
 			}
 			continue
 		} else if !IsStrIn(CurrWord, slc1Options) {
-			Index = i
+			if IsStrContainsOnly(CurrWord, slcPunctuations) {
+				CountPunctuations++
+			}
+			Index = i - CountPunctuations
+			//CountPunctuations = 0
 			continue
 		}
+		//Index -= CountPunctuations
 		slcResult[i] = RepWith
 		if i == 0 {
 			continue
 		}
 		if slcResult[i-1] != RepWith {
-			Index = i - 1
+			Index = i - 1 - CountPunctuations
 		}
+		CountPunctuations = 0
 		PrevWord = slcString[Index]
 		switch CurrWord {
 		case "(cap)":
@@ -250,7 +271,7 @@ func ManipulateSlcString(slcString []string) string {
 		}
 	}
 	strResult := JoinWithFilter(slcResult, " ", RepWith)
-	strResult = FormatStrPunctuations(strResult)
+	//strResult = strings.TrimSpace(strResult)
 	return strResult
 }
 func GoReloaded() {
@@ -262,8 +283,10 @@ func GoReloaded() {
 	if ReadFileErr != nil {
 		return
 	}
+	//DataResult := StrPunctuationsFormat(string(FileContent))
 	slcData := strings.Fields(string(FileContent))
 	DataResult := ManipulateSlcString(slcData)
+	DataResult = StrPunctuationsFormat(DataResult)
 	os.WriteFile("result.txt", []byte(DataResult), 0644)
 }
 func main() {
