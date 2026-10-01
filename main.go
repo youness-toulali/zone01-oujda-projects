@@ -160,7 +160,8 @@ func ManipulateSlcString(slcString []string) string {
 	if len(slcString) < 1 {
 		return ""
 	}
-	slc1Options := []string{"(cap)", "(up)", "(low)", "(hex)", "(bin)"}
+	RepWith := ":##:"
+	slc1Options := []string{"(cap)", "(up)", "(low)", "(hex)", "(bin)", RepWith}
 	slc2Options := []string{"(cap,", "(up,", "(low,"}
 	slcVowels := []rune{'a', 'e', 'i', 'o', 'u'}
 	slcResult := []string(slcString)
@@ -168,9 +169,12 @@ func ManipulateSlcString(slcString []string) string {
 	CurrWord := ""
 	NextWord := ""
 	NextWordNum := ""
-	RepWith := ":##:"
 	from := 0
+	Index := 0
 	for i, s := range slcString {
+		if s == RepWith {
+			continue
+		}
 		CurrWord = s
 		if IsStrIn(CurrWord, slc2Options) {
 			slcResult[i] = RepWith
@@ -196,7 +200,7 @@ func ManipulateSlcString(slcString []string) string {
 			if err != nil {
 				continue
 			}
-			from = i - n
+			from = Index - n + 1
 			if from < 0 {
 				from = 0
 			}
@@ -207,38 +211,42 @@ func ManipulateSlcString(slcString []string) string {
 			}
 			continue
 		} else if !IsStrIn(CurrWord, slc1Options) {
+			Index = i
 			continue
 		}
 		slcResult[i] = RepWith
 		if i == 0 {
 			continue
 		}
-		PrevWord = slcString[i-1]
+		if slcResult[i-1] != RepWith {
+			Index = i - 1
+		}
+		PrevWord = slcString[Index]
 		switch CurrWord {
 		case "(cap)":
-			slcResult[i-1] = Capitalize(PrevWord)
+			slcResult[Index] = Capitalize(PrevWord)
 		case "(up)":
-			slcResult[i-1] = ToUpper(PrevWord)
+			slcResult[Index] = ToUpper(PrevWord)
 		case "(low)":
-			slcResult[i-1] = ToLower(PrevWord)
+			slcResult[Index] = ToLower(PrevWord)
 		case "(hex)":
-			Hex, err := strconv.ParseInt(strings.TrimSpace(PrevWord), 16, 64)
+			Hex, err := strconv.ParseInt(PrevWord, 16, 64)
 			if err == nil {
 				Num := strconv.FormatInt(Hex, 10)
-				slcResult[i-1] = Num
+				slcResult[Index] = Num
 			}
 		case "(bin)":
 			bin, err := strconv.ParseInt(PrevWord, 2, 64)
 			if err == nil {
 				Num := strconv.FormatInt(bin, 10)
-				slcResult[i-1] = Num
+				slcResult[Index] = Num
 			}
 		case "(cap,":
-			ModifyPrevWords(Capitalize, slcResult, from, i)
+			ModifyPrevWords(Capitalize, slcResult, from, Index+1)
 		case "(up,":
-			ModifyPrevWords(ToUpper, slcResult, from, i)
+			ModifyPrevWords(ToUpper, slcResult, from, Index+1)
 		case "(low,":
-			ModifyPrevWords(ToLower, slcResult, from, i)
+			ModifyPrevWords(ToLower, slcResult, from, Index+1)
 		}
 	}
 	strResult := JoinWithFilter(slcResult, " ", RepWith)
@@ -254,7 +262,7 @@ func GoReloaded() {
 	if ReadFileErr != nil {
 		return
 	}
-	slcData := Split(string(FileContent), " ")
+	slcData := strings.Fields(string(FileContent))
 	DataResult := ManipulateSlcString(slcData)
 	os.WriteFile("result.txt", []byte(DataResult), 0644)
 }
