@@ -140,34 +140,42 @@ func StrQuotationMarkFormat(s string, quotationMark rune) string {
 	strResult := ""
 	strTemp := ""
 	isQuoteOpen := false
-	strLen := len(s) - 1
+	slcStr := []rune(s)
+	strLen := len(slcStr) - 1
 	for i := 0; i <= strLen; i++ {
-		if rune(s[i]) != quotationMark {
-			if s[i] == ' ' {
+		if rune(slcStr[i]) != quotationMark {
+			if slcStr[i] == ' ' {
 				strTemp += " "
 			} else {
-				strResult += strTemp + string(s[i])
+				strResult += strTemp + string(slcStr[i])
 				strTemp = ""
 			}
 		} else {
 			if !isQuoteOpen {
-				strResult += strTemp + string(s[i])
+				strResult += strTemp + string(slcStr[i])
+				if i > 0 {
+					if slcStr[i-1] == ' ' {
+						isQuoteOpen = true
+					}
+				}
 				if i < strLen {
-					for rune(s[i+1]) == ' ' {
+					if slcStr[i+1] == ' ' {
+						isQuoteOpen = true
+					}
+					for rune(slcStr[i+1]) == ' ' {
 						i++
 					}
 				}
 				strTemp = ""
-				isQuoteOpen = true
 			} else {
-				if s[i-1] == ' ' {
+				if slcStr[i-1] == ' ' {
 					isQuoteOpen = false
 				} else if i < strLen {
-					if s[i+1] == ' ' {
+					if slcStr[i+1] == ' ' {
 						isQuoteOpen = false
 					}
 				}
-				strResult += string(s[i])
+				strResult += string(slcStr[i])
 				strTemp = ""
 			}
 		}
@@ -225,20 +233,28 @@ func TotalWordsToModify(slcString []string, i int) int {
 	}
 	Total = n
 	return Total
+
 }
 func ManipulateVowels(slcStr []string, slcVowels []rune, slc1Options, slc2Options []string, slcAvoid []string, slcAvoidRunes []rune) {
 	Num := 0
 	IndexOfCharA := -1
 	PrevStr := ""
 	IsAFound := false
+	//Index := 0
 	for i, s := range slcStr {
 		if i == 0 {
 			continue
 		}
 		IsAFound = true
-		PrevStr = slcStr[i-1]
+		if slcStr[i-1] != "" {
+			PrevStr = slcStr[i-1]
+			IndexOfCharA = i - 1
+		}
+		if s == "" {
+			continue
+		}
 		if PrevStr != "a" && PrevStr != "A" {
-			if len(PrevStr) == 1 {
+			if len(PrevStr) <= 1 {
 				continue
 			}
 			for j, r := range PrevStr {
@@ -255,7 +271,6 @@ func ManipulateVowels(slcStr []string, slcVowels []rune, slc1Options, slc2Option
 		if !IsAFound {
 			continue
 		}
-		IndexOfCharA = i - 1
 		if IsRuneIn(rune(s[0]), slcVowels) {
 			slcStr[IndexOfCharA] += "n"
 		} else {
@@ -280,10 +295,39 @@ func ManipulateVowels(slcStr []string, slcVowels []rune, slc1Options, slc2Option
 		}
 	}
 }
+func StrRuneReplace(str string, runeToRep rune, repWith string) string {
+	strResult := ""
+	for _, r := range str {
+		if r == runeToRep {
+			strResult += repWith
+		} else {
+			strResult += string(r)
+		}
+	}
+	return strResult
+}
+func RemoveOneSpaceAfterRune(str string, ARune rune) string {
+	if str == "" {
+		return ""
+	}
+	strResult := ""
+	strLen := len(str) - 1
+	for i, r := range str {
+		if r == ARune {
+			//if
+		} else {
+			strResult += string(r)
+		}
+	}
+	return strResult
+}
 func ManipulateFileContent(FileContent string) string {
 	slcPunctuations := []rune{',', '.', '!', '?', ':', ';'}
 	DataResult := DevideStrPunctuations(FileContent, slcPunctuations)
-	slcString := strings.Fields(DataResult)
+	StrRepNewLineWith := " \n "
+	DataResult = StrRuneReplace(DataResult, '\n', StrRepNewLineWith)
+	slcString := strings.Split(DataResult, " ")
+
 	RepWith := ":##:"
 	slc1Options := []string{"(cap)", "(up)", "(low)", "(hex)", "(bin)", RepWith}
 	slc2Options := []string{"(cap", "(up", "(low"}
