@@ -214,81 +214,111 @@ func slcRuneToslcString(slcRune []rune) []string {
 	}
 	return slcStr
 }
-func TotalWordsToModify(slcString []string, i int) int {
-	Total := -1
+func TotalWordsToModify(slcString []string, i int) (Total, IndexOfNum int) {
+
+	Total = -1
 	if i >= len(slcString)-2 {
-		return Total
-	} else if slcString[i+1] != "," {
-		return -2
+		return Total, -1
 	}
+	isCommaFound := false
 	NextWord := slcString[i+2]
+	//Index1, Index2 := 0, 0
+	for j := i + 1; j < len(slcString); j++ {
+		if slcString[j] == "" {
+			continue
+		} else if slcString[j] == "," {
+			if isCommaFound {
+				return -1, -1
+			}
+			isCommaFound = true
+		} else if isCommaFound == false {
+			return -1, -1
+		} else if isCommaFound {
+			NextWord = slcString[j]
+			IndexOfNum = j
+			break
+		}
+	}
+
 	NextWordLen := len(NextWord) - 1
 	if NextWord[NextWordLen] != ')' {
-		return Total
+		return Total, -1
 	}
 	NextWord = NextWord[:NextWordLen]
 	n, err := strconv.Atoi(NextWord)
 	if err != nil {
-		return Total
+		return Total, -1
 	}
 	Total = n
-	return Total
+	return Total, IndexOfNum
 
 }
 func ManipulateVowels(slcStr []string, slcVowels []rune, slc1Options, slc2Options []string, slcAvoid []string, slcAvoidRunes []rune) {
 	Num := 0
-	IndexOfCharA := -1
+	IndexOfWord := -1
+	IndexOfNum := 0
 	PrevStr := ""
+	strTemp := ""
 	IsAFound := false
-	//Index := 0
 	for i, s := range slcStr {
-		if i == 0 {
+		if i == 0 || s == "" {
 			continue
 		}
 		IsAFound = true
 		if slcStr[i-1] != "" {
 			PrevStr = slcStr[i-1]
-			IndexOfCharA = i - 1
-		}
-		if s == "" {
+			IndexOfWord = i - 1
+		} else {
 			continue
 		}
 		if PrevStr != "a" && PrevStr != "A" {
 			if len(PrevStr) <= 1 {
 				continue
 			}
-			for j, r := range PrevStr {
+			slcPrevStr := []rune(PrevStr)
+			for _, r := range slcPrevStr {
 				if IsRuneIn(r, slcAvoidRunes) {
+					strTemp += string(r)
 					continue
 				}
-				if (r == 'a' || r == 'A') && j >= len(PrevStr)-1 {
+				if r != 'a' && r != 'A' {
+					strTemp = ""
+					IsAFound = false
 					break
+				} else {
+					strTemp += string(r) + "n"
 				}
-				IsAFound = false
-				break
+				//IndexOfCharA = j
+				//break
 			}
+		} else {
+			strTemp = PrevStr
 		}
 		if !IsAFound {
 			continue
 		}
 		if IsRuneIn(rune(s[0]), slcVowels) {
-			slcStr[IndexOfCharA] += "n"
+			slcStr[i-1] = strTemp + "n"
 		} else {
 			for j := i; j < len(slcStr); j++ {
 				strWord := slcStr[j]
+				if strWord == "" {
+					continue
+				}
 				if IsStrIn(strWord, slc1Options) {
 					continue
 				} else if IsStrIn(strWord, slc2Options) {
-					Num = TotalWordsToModify(slcStr, j)
+					Num, IndexOfNum = TotalWordsToModify(slcStr, j)
 					if Num > 0 {
 						j += 2
 					} else if Num == -1 {
 						j += 1
+						IndexOfNum = j + 1
 					}
 					continue
 				}
-				if IsRuneIn(rune(slcStr[j][0]), slcVowels) {
-					slcStr[IndexOfCharA] += "n"
+				if IsRuneIn(rune(slcStr[IndexOfNum][0]), slcVowels) {
+					slcStr[IndexOfWord] = strTemp
 				}
 				break
 			}
@@ -310,53 +340,52 @@ func RemoveOneSpaceAfterRune(str string, ARune rune) string {
 	if str == "" {
 		return ""
 	}
-	strResult := ""
-	strLen := len(str) - 1
-	for i, r := range str {
-		if r == ARune {
-			//if
-		} else {
-			strResult += string(r)
+	slcStr := []rune(str)
+	strResult := string(slcStr[0])
+	strLen := len(slcStr) - 1
+	for i := 1; i <= strLen; i++ {
+		if rune(slcStr[i-1]) == ARune {
+			if slcStr[i] == ' ' {
+				continue
+			}
 		}
+		strResult += string(slcStr[i])
 	}
 	return strResult
 }
 func ManipulateFileContent(FileContent string) string {
-	slcPunctuations := []rune{',', '.', '!', '?', ':', ';'}
+	slcPunctuations := []rune{',', '.', '!', '?', ':', ';', '\n'}
 	DataResult := DevideStrPunctuations(FileContent, slcPunctuations)
-	StrRepNewLineWith := " \n "
-	DataResult = StrRuneReplace(DataResult, '\n', StrRepNewLineWith)
+	slcPunctuations = []rune{',', '.', '!', '?', ':', ';'}
 	slcString := strings.Split(DataResult, " ")
-
 	RepWith := ":##:"
 	slc1Options := []string{"(cap)", "(up)", "(low)", "(hex)", "(bin)", RepWith}
 	slc2Options := []string{"(cap", "(up", "(low"}
 	slcVowels := []rune{'a', 'e', 'i', 'o', 'u'}
 	slcStrAvoid := slcRuneToslcString(slcPunctuations)
-	slcStrAvoid = append(slcStrAvoid, RepWith, "'")
+	slcStrAvoid = append(slcStrAvoid, RepWith, "'", "")
 	slcAvoidRunes := []rune{}
-	//slcAvoidRunes = append(slcAvoidRunes, slcPunctuations...)
 	slcAvoidRunes = append(slcAvoidRunes, '\'', '"')
 	slcResult := []string(slcString)
 	CurrWord := ""
 	ModifyWordsNum := 1
+	IndexOfNum := 0
 	Index := 0
 	ManipulateVowels(slcResult, slcVowels, slc1Options, slc2Options, slcStrAvoid, slcAvoidRunes)
 	for i, s := range slcString {
-		if s == RepWith {
+		if s == RepWith || s == "" {
 			continue
 		}
 		CurrWord = s
 		ModifyWordsNum = 1
 		if IsStrIn(CurrWord, slc2Options) {
-			ModifyWordsNum = TotalWordsToModify(slcString, i)
-			if ModifyWordsNum == -1 {
+			ModifyWordsNum, IndexOfNum = TotalWordsToModify(slcString, i)
+			if ModifyWordsNum < 1 {
 				continue
 			}
 			slcResult[i+1] = RepWith
-			slcResult[i+2] = RepWith
+			slcResult[IndexOfNum] = RepWith
 		} else if !IsStrIn(CurrWord, slc1Options) {
-			Index = i
 			continue
 		}
 		slcResult[i] = RepWith
@@ -380,6 +409,7 @@ func ManipulateFileContent(FileContent string) string {
 	strResult := JoinWithFilter(slcResult, " ", RepWith)
 	strResult = StrPunctuationsFormat(strResult, slcPunctuations)
 	strResult = StrQuotationMarkFormat(strResult, '\'')
+	strResult = RemoveOneSpaceAfterRune(strResult, '\n')
 	return strResult
 }
 func GoReloaded() {
@@ -392,7 +422,8 @@ func GoReloaded() {
 		return
 	}
 	FileName := Args[1]
-	if FileName == "main.go" {
+	AvoidFileNames := []string{"main.go", "go.mod"}
+	if IsStrIn(FileName, AvoidFileNames) {
 		return
 	}
 	if len(string(FileContent)) <= 1 {
