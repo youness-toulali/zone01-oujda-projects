@@ -139,26 +139,37 @@ func StrQuotationMarkFormat(s string, quotationMark rune) string {
 	}
 	strResult := ""
 	strTemp := ""
-	strSpace := ""
-	isSpace := false
 	isQuoteOpen := false
-	for i := 0; i < len(s); i++ {
-		if rune(s[i]) != quotationMark && isQuoteOpen {
-			if rune(s[i]) == ' ' {
-				isSpace = true
-			}
-			strTemp += string(s[i])
-		} else if rune(s[i]) != quotationMark {
-			strResult += string(s[i])
-		} else {
-			if isQuoteOpen {
-				for rune(s[i]) == ' ' {
-					i++
-				}
+	strLen := len(s) - 1
+	for i := 0; i <= strLen; i++ {
+		if rune(s[i]) != quotationMark {
+			if s[i] == ' ' {
+				strTemp += " "
 			} else {
-				strResult += strings.TrimLeft(strTemp, " ")
+				strResult += strTemp + string(s[i])
+				strTemp = ""
 			}
-			isQuoteOpen = !isQuoteOpen
+		} else {
+			if !isQuoteOpen {
+				strResult += strTemp + string(s[i])
+				if i < strLen {
+					for rune(s[i+1]) == ' ' {
+						i++
+					}
+				}
+				strTemp = ""
+				isQuoteOpen = true
+			} else {
+				if s[i-1] == ' ' {
+					isQuoteOpen = false
+				} else if i < strLen {
+					if s[i+1] == ' ' {
+						isQuoteOpen = false
+					}
+				}
+				strResult += string(s[i])
+				strTemp = ""
+			}
 		}
 	}
 	return strResult
@@ -298,7 +309,6 @@ func ManipulateFileContent(FileContent string) string {
 			if ModifyWordsNum == -1 {
 				continue
 			}
-			//slcResult[i] = RepWith
 			slcResult[i+1] = RepWith
 			slcResult[i+2] = RepWith
 		} else if !IsStrIn(CurrWord, slc1Options) {
@@ -325,6 +335,7 @@ func ManipulateFileContent(FileContent string) string {
 	}
 	strResult := JoinWithFilter(slcResult, " ", RepWith)
 	strResult = StrPunctuationsFormat(strResult, slcPunctuations)
+	strResult = StrQuotationMarkFormat(strResult, '\'')
 	return strResult
 }
 func GoReloaded() {
@@ -337,6 +348,9 @@ func GoReloaded() {
 		return
 	}
 	FileName := Args[1]
+	if FileName == "main.go" {
+		return
+	}
 	if len(string(FileContent)) <= 1 {
 		os.WriteFile((FileName), FileContent, 0644)
 		return
