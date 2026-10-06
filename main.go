@@ -73,14 +73,15 @@ func JoinWithFilter(strs []string, sep, Filter string) string {
 	}
 	return str
 }
-func ModifyPrevWords(f func(s string) string, slcStr, slcAvoid []string, Index, TotalWords int) {
+func ModifyPrevWords(f func(s string) string, slcStr, slcAvoid []string, slcAvoidRunes []rune, Index, TotalWords int) {
 	Count := 0
-	//Word := ""
 	for i := Index; i >= 0; i-- {
 		if Count >= TotalWords {
 			break
 		}
 		if IsStrIn(slcStr[i], slcAvoid) {
+			continue
+		} else if IsStringContainsOnly(slcStr[i], slcAvoidRunes) {
 			continue
 		}
 		Count++
@@ -380,8 +381,8 @@ func ManipulateFileContent(FileContent string) string {
 	slc1Options := []string{"(cap)", "(up)", "(low)", "(hex)", "(bin)", RepWith}
 	slc2Options := []string{"(cap", "(up", "(low"}
 	slcVowels := []rune{'a', 'e', 'i', 'o', 'u'}
-	slcStrAvoid := slcRuneToslcString(slcPunctuations)
-	slcStrAvoid = append(slcStrAvoid, RepWith, "'", "")
+	slcStrAvoid := []string{}
+	slcStrAvoid = append(slcStrAvoid, RepWith, "\n")
 	slcAvoidRunes := []rune(slcPunctuations)
 	slcAvoidRunes = append(slcAvoidRunes, '\'', '"')
 	slcResult := []string(slcString)
@@ -391,7 +392,7 @@ func ManipulateFileContent(FileContent string) string {
 	Index := 0
 	ManipulateVowels(slcResult, slcVowels, slc1Options, slc2Options, slcStrAvoid, slcAvoidRunes)
 	for i, s := range slcString {
-		if s == RepWith || s == "" {
+		if s == RepWith || s == "" || s == "\n" {
 			continue
 		}
 		CurrWord = s
@@ -412,15 +413,15 @@ func ManipulateFileContent(FileContent string) string {
 		}
 		switch CurrWord {
 		case "(cap)", "(cap":
-			ModifyPrevWords(Capitalize, slcResult, slcStrAvoid, Index, ModifyWordsNum)
+			ModifyPrevWords(Capitalize, slcResult, slcStrAvoid, slcAvoidRunes, Index, ModifyWordsNum)
 		case "(up)", "(up":
-			ModifyPrevWords(ToUpper, slcResult, slcStrAvoid, Index, ModifyWordsNum)
+			ModifyPrevWords(ToUpper, slcResult, slcStrAvoid, slcAvoidRunes, Index, ModifyWordsNum)
 		case "(low)", "(low":
-			ModifyPrevWords(ToLower, slcResult, slcStrAvoid, Index, ModifyWordsNum)
+			ModifyPrevWords(ToLower, slcResult, slcStrAvoid, slcAvoidRunes, Index, ModifyWordsNum)
 		case "(hex)":
-			ModifyPrevWords(HexToStrDecimal, slcResult, slcStrAvoid, Index, ModifyWordsNum)
+			ModifyPrevWords(HexToStrDecimal, slcResult, slcStrAvoid, slcAvoidRunes, Index, ModifyWordsNum)
 		case "(bin)":
-			ModifyPrevWords(BinToStrDecimal, slcResult, slcStrAvoid, Index, ModifyWordsNum)
+			ModifyPrevWords(BinToStrDecimal, slcResult, slcStrAvoid, slcAvoidRunes, Index, ModifyWordsNum)
 		}
 	}
 	strResult := JoinWithFilter(slcResult, " ", RepWith)
