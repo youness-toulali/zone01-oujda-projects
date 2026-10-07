@@ -17,11 +17,16 @@ func Capitalize(s string) string {
 		return ""
 	}
 	strCapitalize := []rune(s)
+	isCapitalized := false
 	for i, v := range strCapitalize {
-		if ((v >= 'a' && v <= 'z') || v > 127) && i == 0 {
+		if ((v >= 'a' && v <= 'z') || v > 127) && isCapitalized == false {
 			ch := []rune(strings.ToUpper(string(v)))
+			if ch[0] == (v) {
+				continue
+			}
 			strCapitalize[i] = ch[0]
-		} else if v >= 'A' && v <= 'Z' && i > 0 {
+			isCapitalized = true
+		} else if v >= 'A' && v <= 'Z' && i > 0 && isCapitalized {
 			ch := []rune(strings.ToLower(string(v)))
 			strCapitalize[i] = ch[0]
 		}
@@ -54,7 +59,6 @@ func BinToStrDecimal(s string) string {
 			return strconv.FormatUint(bin, 10)
 		}
 	}
-
 	return s
 }
 func JoinWithFilter(strs []string, sep, Filter string) string {
@@ -399,10 +403,14 @@ func ManipulateFileContent(FileContent string) string {
 		ModifyWordsNum = 1
 		if IsStrIn(CurrWord, slc2Options) {
 			ModifyWordsNum, IndexOfNum = TotalWordsToModify(slcString, i)
-			if ModifyWordsNum < 1 {
+			if IndexOfNum < 1 {
 				continue
 			}
 			ReplaceInSlice(slcResult, RepWith, i+1, IndexOfNum)
+			if ModifyWordsNum < 1 {
+				slcResult[i] = RepWith
+				continue
+			}
 		} else if !IsStrIn(CurrWord, slc1Options) {
 			continue
 		}
