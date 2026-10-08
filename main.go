@@ -574,6 +574,7 @@ func GoReloaded(Args []string) string {
 		return DataResult
 	}
 	return ""
+
 }
 func main() {
 	GoReloaded(os.Args)
