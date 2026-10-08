@@ -18,7 +18,7 @@ The application accepts two command-line arguments: the input raw text file and 
 go run . inputFileName.txt outputFileName.txt
 ```
 
-### Example Input (`sample.txt`)
+### Example Input (`inputFileName.txt`)
 ```text
 1E (hex) files were added
 It has been 10 (bin) years
@@ -28,7 +28,7 @@ I am exactly how they describe me: ' awesome '
 There it was. A amazing rock!
 ```
 
-### Example Output (`result.txt`)
+### Example Output (`outputFileName.txt`)
 ```text
 30 files were added
 It has been 2 years
