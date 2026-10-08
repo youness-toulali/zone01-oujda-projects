@@ -15,7 +15,7 @@ A fast, platform-independent text processing tool written in **Go** that automat
 The application accepts two command-line arguments: the input raw text file and the path where the parsed text output should be written.
 
 ```bash
-go run sample.txt result.txt
+go run . sample.txt result.txt
 ```
 
 ### Example Input (`sample.txt`)
