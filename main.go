@@ -51,7 +51,8 @@ func HexToStrDecimal(s string) string {
 func GetLastStrByAvoidRunes(s string, avoidRunes []rune) (Result string, From, To int) {
 	slcStr := []rune(s)
 	SaveTo := -1
-	for i := len(slcStr) - 1; i >= 0; i-- {
+	slcLen := len(slcStr) - 1
+	for i := slcLen; i >= 0; i-- {
 		From = i
 		if IsRuneIn(slcStr[i], avoidRunes) {
 			if Result != "" {
@@ -62,10 +63,10 @@ func GetLastStrByAvoidRunes(s string, avoidRunes []rune) (Result string, From, T
 		if SaveTo == -1 {
 			SaveTo = i
 		}
-		Result += string(slcStr[i])
+		Result = string(slcStr[i]) + Result
 	}
 	if SaveTo == -1 {
-		SaveTo = len(slcStr) - 1
+		SaveTo = slcLen
 	}
 	return Result, From, SaveTo
 }
@@ -139,7 +140,7 @@ func ModifyPrevWords(f func(s string) string, slcStr, slcAvoid []string, slcAvoi
 }
 func ModifyPrevWord(f func(s string) string, slcStr, slcAvoid []string, slcAvoidRunes []rune, Index int) {
 	strWord := ""
-
+	WordRunes := []rune{}
 	for i := Index; i >= 0; i-- {
 		if IsStrIn(slcStr[i], slcAvoid) {
 			continue
@@ -148,8 +149,10 @@ func ModifyPrevWord(f func(s string) string, slcStr, slcAvoid []string, slcAvoid
 		}
 		str, from, to := GetLastStrByAvoidRunes(slcStr[i], slcAvoidRunes)
 		str = f(str)
-		strWord = slcStr[i][:from] + str + slcStr[i][to:]
+		WordRunes = []rune(slcStr[i])
+		strWord = string(WordRunes[:from]) + str + string(WordRunes[to+1:])
 		slcStr[i] = strWord
+		break
 	}
 }
 func IsStrIn(str string, slcIn []string) bool {
@@ -171,6 +174,7 @@ func IsRuneIn(aRune rune, slcIn []rune) bool {
 func StrPunctuationsFormat(s string, slcPunctuations []rune) string {
 	strResult := ""
 	strTemp := ""
+	strLen := len(s) - 1
 	for i, r := range s {
 		if r == ' ' {
 			strTemp += " "
@@ -179,7 +183,7 @@ func StrPunctuationsFormat(s string, slcPunctuations []rune) string {
 		if IsRuneIn(r, slcPunctuations) {
 			strResult += string(r)
 			strTemp = ""
-			if i+1 < len(s) {
+			if i < strLen {
 				if !IsRuneIn(rune(s[i+1]), slcPunctuations) {
 					if s[i+1] != ' ' {
 						strResult += " "
@@ -247,19 +251,22 @@ func StrQuotationMarkFormat(s string, quotationMark rune) string {
 func DevideStrPunctuations(s string, slcPunctuations []rune) string {
 	strResult := ""
 	strTemp := ""
+	strLen := len(s) - 1
 	for i, r := range s {
 		if r == ' ' {
 			strTemp += " "
 			continue
 		}
 		if IsRuneIn(r, slcPunctuations) {
-			strResult += " " + string(r)
-			strTemp = ""
-			if i+1 < len(s) {
+			if strTemp == "" {
+				strResult += " " + string(r)
+			} else {
+				strResult += strTemp + string(r)
+				strTemp = ""
+			}
+			if i < strLen {
 				if !IsRuneIn(rune(s[i+1]), slcPunctuations) {
-					if s[i+1] != ' ' {
-						strResult += " "
-					}
+					strResult += " "
 				}
 			}
 		} else {
@@ -267,7 +274,7 @@ func DevideStrPunctuations(s string, slcPunctuations []rune) string {
 			strTemp = ""
 		}
 	}
-	return strResult
+	return (strResult + strTemp)
 }
 func slcRuneToslcString(slcRune []rune) []string {
 	slcStr := []string{}
@@ -416,7 +423,7 @@ func StrRuneReplace(str string, runeToRep rune, repWith string) string {
 	}
 	return strResult
 }
-func RemoveOneSpaceAfterRune(str string, ARune rune) string {
+func RemoveOneSpaceAfterRunes(str string, Runes []rune) string {
 	if str == "" {
 		return ""
 	}
@@ -424,7 +431,7 @@ func RemoveOneSpaceAfterRune(str string, ARune rune) string {
 	strResult := string(slcStr[0])
 	strLen := len(slcStr) - 1
 	for i := 1; i <= strLen; i++ {
-		if rune(slcStr[i-1]) == ARune {
+		if IsRuneIn(rune(slcStr[i-1]), Runes) {
 			if slcStr[i] == ' ' {
 				continue
 			}
@@ -433,19 +440,48 @@ func RemoveOneSpaceAfterRune(str string, ARune rune) string {
 	}
 	return strResult
 }
+func RemoveOneSpaceBeforRune(str string, Runes []rune) string {
+	if str == "" {
+		return ""
+	}
+	slcStr := []rune(str)
+	strResult := ""
+	strLen := len(slcStr) - 1
+	for i := 0; i < strLen; i++ {
+		if IsRuneIn(rune(slcStr[i+1]), Runes) {
+			if slcStr[i] == ' ' {
+				continue
+			}
+		}
+		strResult += string(slcStr[i])
+	}
+	strResult += string(slcStr[strLen])
+	return strResult
+}
 func ReplaceInSlice(slcStr []string, RepWith string, from, to int) {
 	for i := from; i <= to; i++ {
 		slcStr[i] = RepWith
 	}
+}
+func GetLastSpaces(str string) string {
+	strResult := ""
+	strLen := len(str) - 1
+	for i := strLen; i >= 0; i-- {
+		if str[i] == ' ' {
+			strResult += " "
+		} else {
+			break
+		}
+	}
+	return strResult
 }
 func ManipulateFileContent(FileContent string) string {
 	slcPunctuations := []rune{',', '.', '!', '?', ':', ';', '\n'}
 	DataResult := DevideStrPunctuations(FileContent, slcPunctuations)
 	slcPunctuations = []rune{',', '.', '!', '?', ':', ';'}
 	RepWith := ":##:"
-	DataResult += " " + RepWith
+	SaveLastSpaces := GetLastSpaces(DataResult)
 	slcString := strings.Split(DataResult, " ")
-
 	slc1Options := []string{"(cap)", "(up)", "(low)", "(hex)", "(bin)", RepWith}
 	slc2Options := []string{"(cap", "(up", "(low"}
 	slcVowels := []rune{'a', 'e', 'i', 'o', 'u', 'h'}
@@ -492,16 +528,19 @@ func ManipulateFileContent(FileContent string) string {
 		case "(low)", "(low":
 			ModifyPrevWords(ToLower, slcResult, slcStrAvoid, slcAvoidRunes, Index, ModifyWordsNum)
 		case "(hex)":
-			ModifyPrevWords(HexToStrDecimal, slcResult, slcStrAvoid, slcAvoidRunes, Index, ModifyWordsNum)
+			ModifyPrevWord(HexToStrDecimal, slcResult, slcStrAvoid, slcAvoidRunes, Index)
 		case "(bin)":
-			ModifyPrevWords(BinToStrDecimal, slcResult, slcStrAvoid, slcAvoidRunes, Index, ModifyWordsNum)
+			ModifyPrevWord(BinToStrDecimal, slcResult, slcStrAvoid, slcAvoidRunes, Index)
 		}
 	}
 	strResult := JoinWithFilter(slcResult, " ", RepWith)
+	slcPunctuations = append(slcPunctuations, '\n')
+	strResult = RemoveOneSpaceAfterRunes(strResult, slcPunctuations)
+	slcPunctuations = slcPunctuations[:len(slcPunctuations)-1]
 	strResult = StrPunctuationsFormat(strResult, slcPunctuations)
 	strResult = StrQuotationMarkFormat(strResult, '\'')
-	strResult = RemoveOneSpaceAfterRune(strResult, '\n')
-	return strResult
+	strResult = RemoveOneSpaceBeforRune(strResult, []rune{'\n'})
+	return (strResult + SaveLastSpaces)
 }
 func GoReloaded(Args []string) string {
 	isTest := false
@@ -524,6 +563,9 @@ func GoReloaded(Args []string) string {
 	}
 	if len(string(FileContent)) <= 1 {
 		os.WriteFile((FileName), FileContent, 0644)
+		if isTest {
+			return string(FileContent)
+		}
 		return ""
 	}
 	DataResult := ManipulateFileContent(string(FileContent))
