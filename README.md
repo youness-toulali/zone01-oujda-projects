@@ -1,4 +1,4 @@
-# Go-Reloaded: Text Macro Parser
+# Go-Reloaded:
 
 A fast, platform-independent text processing tool written in **Go** that automates formatting, handles number base conversions, and corrects common grammatical and punctuation errors from raw text files.
 
