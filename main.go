@@ -284,14 +284,12 @@ func slcRuneToslcString(slcRune []rune) []string {
 	return slcStr
 }
 func TotalWordsToModify(slcString []string, i int) (Total, IndexOfNum int) {
-
 	Total = -1
 	if i >= len(slcString)-2 {
 		return Total, -1
 	}
 	isCommaFound := false
 	NextWord := slcString[i+2]
-	//Index1, Index2 := 0, 0
 	for j := i + 1; j < len(slcString); j++ {
 		if slcString[j] == "" {
 			continue
@@ -308,7 +306,6 @@ func TotalWordsToModify(slcString []string, i int) (Total, IndexOfNum int) {
 			break
 		}
 	}
-
 	NextWordLen := len(NextWord) - 1
 	if NextWord[NextWordLen] != ')' {
 		return Total, -1
@@ -320,7 +317,6 @@ func TotalWordsToModify(slcString []string, i int) (Total, IndexOfNum int) {
 	}
 	Total = n
 	return Total, IndexOfNum
-
 }
 func FindFirstRune(str string, slcAvoid []rune) (foundRune rune, index int) {
 	for i, r := range str {
@@ -440,7 +436,7 @@ func RemoveOneSpaceAfterRunes(str string, Runes []rune) string {
 	}
 	return strResult
 }
-func RemoveOneSpaceBeforRune(str string, Runes []rune) string {
+func RemoveOneSpaceBeforRunes(str string, Runes []rune) string {
 	if str == "" {
 		return ""
 	}
@@ -539,7 +535,7 @@ func ManipulateFileContent(FileContent string) string {
 	slcPunctuations = slcPunctuations[:len(slcPunctuations)-1]
 	strResult = StrPunctuationsFormat(strResult, slcPunctuations)
 	strResult = StrQuotationMarkFormat(strResult, '\'')
-	strResult = RemoveOneSpaceBeforRune(strResult, []rune{'\n'})
+	strResult = RemoveOneSpaceBeforRunes(strResult, []rune{'\n'})
 	return (strResult + SaveLastSpaces)
 }
 func GoReloaded(Args []string) string {
@@ -549,14 +545,16 @@ func GoReloaded(Args []string) string {
 	} else if len(Args) == 3 {
 		Args = Args[1:]
 	} else {
+		fmt.Println("accepted arguments is 2 only")
 		return ""
 	}
 	FileContent, ReadFileErr := os.ReadFile(Args[0])
 	if ReadFileErr != nil {
+		fmt.Println(ReadFileErr)
 		return ""
 	}
 	FileName := Args[1]
-	AvoidFileNames := []string{"main.go", "go.mod"}
+	AvoidFileNames := []string{"main.go", "go.mod", "README.md"}
 	if IsStrIn(FileName, AvoidFileNames) {
 		fmt.Println(FileName + " not allowed, " + "Try another filename.")
 		return ""
