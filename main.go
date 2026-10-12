@@ -27,15 +27,6 @@ func FormatStrNewLines(str string) []rune {
 	}
 	return slcResult
 }
-
-func IsNumberIn(Num int, slcNumbers []int) bool {
-	for _, n := range slcNumbers {
-		if n == Num {
-			return true
-		}
-	}
-	return false
-}
 func ConvertSlcTo2DSlcRune(slc []rune, sep rune) [][]rune {
 	slcTemp := []rune{}
 	slc2DResult := [][]rune{}
@@ -58,7 +49,6 @@ func ConvertSlcTo2DSlcRune(slc []rune, sep rune) [][]rune {
 	}
 	return slc2DResult
 }
-
 func StringToGraphic(strData, GraphicFilePath string) (strResult string) {
 	GraphicFile, GraphicFileErr := os.Open(GraphicFilePath)
 	if GraphicFileErr != nil {
@@ -74,6 +64,9 @@ func StringToGraphic(strData, GraphicFilePath string) (strResult string) {
 	strSaveRunesGraphic := ""
 	slcGraphicFileContent := []string{}
 	for scanner.Scan() {
+		if scanner.Text() == "" {
+			continue
+		}
 		slcGraphicFileContent = append(slcGraphicFileContent, scanner.Text())
 	}
 	GraphicRuneIndex := 0
@@ -99,12 +92,12 @@ func StringToGraphic(strData, GraphicFilePath string) (strResult string) {
 			Count--
 		}
 		Count = 0
-		for i := 1; i < 9; i++ {
+		for i := 0; i <= 7; i++ {
 			for _, r := range slcRunes {
 				if r < 32 || r > 126 {
 					continue
 				}
-				GraphicRuneIndex = int(byte(r)-32) * 9
+				GraphicRuneIndex = int(byte(r)-32) * 8
 				strSaveRunesGraphic += slcGraphicFileContent[GraphicRuneIndex+i]
 			}
 			strSaveRunesGraphic += "\n"
@@ -116,7 +109,6 @@ func StringToGraphic(strData, GraphicFilePath string) (strResult string) {
 	}
 	return strSaveRunesGraphic
 }
-
 func AscciArt() {
 	Args := os.Args[1:]
 	if len(Args) != 1 {
