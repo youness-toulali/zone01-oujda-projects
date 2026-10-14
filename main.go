@@ -20,6 +20,7 @@ func FormatStrNewLines(str string) []rune {
 			i++
 			continue
 		}
+
 		slcResult = append(slcResult, slcRunes[i])
 	}
 	if slcRunes[slcRunesLen-1] != '\n' {
@@ -109,22 +110,26 @@ func StringToGraphic(strData, GraphicFilePath string) (strResult string) {
 	}
 	return strSaveRunesGraphic
 }
-func AscciArt() {
-	Args := os.Args[1:]
-	if len(Args) != 1 {
-		fmt.Println("err: (only one Argement is accepted.)")
-		return
-	} else if len(Args[0]) < 1 {
-		return
+func AsciiArt(strData string) string {
+	if len(strData) < 1 {
+		return ""
 	}
-	strData := string(Args[0])
 	FilesFolder := "graphicalFiles/"
 	slcGraphicalFiles := []string{"standard.txt", "shadow.txt", "thinkertoy.txt"}
 	GraphicFile := FilesFolder + slcGraphicalFiles[0]
 	strResult := StringToGraphic(strData, GraphicFile)
-	fmt.Print(strResult)
+	return strResult
+}
+func GetStrFromArgements() string {
+	Args := os.Args[1:]
+	if len(Args) != 1 {
+		fmt.Println("err: (only one Argement is accepted.)")
+		return ""
+	}
+	return string(Args[0])
 }
 
 func main() {
-	AscciArt()
+	str := GetStrFromArgements()
+	fmt.Print(AsciiArt(str))
 }
