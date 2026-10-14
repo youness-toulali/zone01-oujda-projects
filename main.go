@@ -120,16 +120,16 @@ func AsciiArt(strData string) string {
 	strResult := StringToGraphic(strData, GraphicFile)
 	return strResult
 }
-func GetStrFromArgements() string {
+func GetStrFromArguments() string {
 	Args := os.Args[1:]
 	if len(Args) != 1 {
-		fmt.Println("err: (only one Argement is accepted.)")
+		fmt.Println("err: (only one Argument is accepted.)")
 		return ""
 	}
 	return string(Args[0])
 }
 
 func main() {
-	str := GetStrFromArgements()
+	str := GetStrFromArguments()
 	fmt.Print(AsciiArt(str))
 }
