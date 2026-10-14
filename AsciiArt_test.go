@@ -11,12 +11,12 @@ import (
 // this func take command string , return output, err
 func ExecuteCommand(StrCmd string) (string, error) {
 	cmd := exec.Command("sh", "-c", StrCmd)
-	Output, err := cmd.Output()
+	Output, err := cmd.CombinedOutput()
 	return string(Output), err
 }
 func TestAsciiArt(test *testing.T) {
-	strData := "\n"
-	StrCmd := "go run . \"" + strData + "\" | cat -e"
+	strData := "$U"
+	StrCmd := "go run . '" + strData + "' | cat -e"
 	Result := AsciiArt(strData)
 	Expected, err := ExecuteCommand(StrCmd)
 	if err != nil {
@@ -25,7 +25,7 @@ func TestAsciiArt(test *testing.T) {
 	}
 	Result = strings.ReplaceAll(Result, "\n", "$\n")
 	if Result != Expected {
-		test.Errorf("\n\nexpected:\n'%s'\n\ngot:\n'%s'", Expected, Result)
+		test.Errorf("\n\nexpected:\n'\n%s\n'\n\ngot:\n'\n%s\n'", Expected, Result)
 	} else {
 		fmt.Println(Expected)
 	}
