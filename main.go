@@ -117,7 +117,7 @@ func AsciiArt(strData string) string {
 	FilesFolder := "graphicalFiles/"
 	slcGraphicalFiles := []string{"standard.txt", "shadow.txt", "thinkertoy.txt"}
 	FileNumber := byte(3)
-	if FileNumber > byte(len(slcGraphicalFiles)) {
+	if FileNumber >= byte(len(slcGraphicalFiles)) {
 		os.Exit(1)
 	}
 	GraphicFile := FilesFolder + slcGraphicalFiles[FileNumber]
