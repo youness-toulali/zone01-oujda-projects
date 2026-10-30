@@ -7,7 +7,9 @@ import (
 	"os"
 )
 
-var homePageHtml = "templates/index.html"
+const serverPort = ":1400"
+
+var homePageHtml = "templates/homePage.html"
 
 var tmplHomePage *template.Template
 
@@ -21,7 +23,7 @@ type stHomePageData struct {
 func loadTemplate(path string) *template.Template {
 	tmpl, err := template.ParseFiles(path)
 	if err != nil {
-		fmt.Println("Error parsing template: ", err)
+		fmt.Println("Error parsing template:", err)
 		return nil
 	}
 	return tmpl
@@ -33,8 +35,10 @@ func handleHomePage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.URL.Path != "/" {
-		http.NotFound(w, r)
-		fmt.Println("home page, incorrect path: " + r.URL.Path)
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.WriteHeader(http.StatusNotFound)
+		w.Write([]byte("Page Not Found\n<br><a href='/'><b>Go Home<b/><a/>"))
+		fmt.Println("home page, incorrect path:", r.URL.Path)
 		return
 	}
 	data := stHomePageData{
@@ -52,7 +56,7 @@ func handleHomePage(w http.ResponseWriter, r *http.Request) {
 	err := tmplHomePage.Execute(w, data)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
-		fmt.Println("Home page internal server error when rendering data: ", err)
+		fmt.Println("Home page internal server error when rendering data:", err)
 		return
 	}
 }
@@ -64,10 +68,11 @@ func runServer() {
 		os.Exit(1)
 	}
 	http.HandleFunc("/", handleHomePage)
-	fmt.Println("...Server running on: http://localhost:1400/")
-	err := http.ListenAndServe(":1400", nil)
+	fmt.Println("...Server running on: http://localhost" + serverPort + "/")
+	err := http.ListenAndServe(serverPort, nil)
 	if err != nil {
-		fmt.Println("Server failed to start: ", err)
+		fmt.Println("Server failed to start:", err)
+		os.Exit(2)
 	}
 }
 
