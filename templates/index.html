@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <meta charset="utf-8">
         <title>Ascii art</title>
         <style>
             body{
@@ -24,7 +25,7 @@
              h4{
                 color: rgb(240, 106, 128);
             }
-            button{
+            .btnConvertText{
                 background-color: rgb(147, 247, 144);
                 border-radius: 4px;
                 border-color: rgb(1, 109, 68);
@@ -40,6 +41,8 @@
                 max-width: 100%;
                 overflow-x: auto;
                 display: block;
+                max-height:16lh;
+                overflow-y:auto;
             }
             .labels{
                 color: rgb(119, 203, 236);              
@@ -67,9 +70,28 @@
          <br>
         <textarea name="textInput" id="textInput" placeholder="enter text" rows="4">{{.InputedText}}</textarea>
         <br><br>
-        <button type="submit">Convert Text</button>
+        <button class="btnConvertText" type="submit">Convert Text</button>
         </form>
         <h4>Result:</h4>
-        <pre>{{.AsciiResult}}</pre>
+        <pre id="asciiResult">{{.AsciiResult}}</pre>
+        <button id="copyResultBtn" onclick="copyToClipboard()">copy result</button>
+        <script>
+            function copyToClipboard(){
+                const resultText = document.getElementById("asciiResult").innerText
+                if (resultText === ""){
+                    alert("No ascii art result to copy!")
+                    return
+                }
+                navigator.clipboard.writeText(resultText)
+                const btn = document.getElementById("copyResultBtn")
+                btn.innerText = "copied! ✓"
+                btn.style.backgroundColor = "green"
+                setTimeout(() =>{
+                    btn.innerText = "copy result"
+                    btn.style.backgroundColor = ""
+                    
+                }, 2000)
+            }
+        </script>
     </body>
 </html>
