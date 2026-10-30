@@ -8,14 +8,14 @@ import (
 	"testing"
 )
 
-// this func take command string , return output, err
+// this func take command as string , return output, err
 func ExecuteCommand(StrCmd string) (string, error) {
 	cmd := exec.Command("sh", "-c", StrCmd)
 	Output, err := cmd.CombinedOutput()
 	return string(Output), err
 }
 func TestAsciiArt(test *testing.T) {
-	strData := "$U"
+	strData := "SaLam ALikum"
 	StrCmd := "go run . '" + strData + "' | cat -e"
 	Result := AsciiArt(strData)
 	Expected, err := ExecuteCommand(StrCmd)
