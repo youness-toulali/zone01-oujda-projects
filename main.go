@@ -38,9 +38,9 @@ func AsciiArtColor(colorCode string, str []string) string {
 	}
 	resetColor := mpColors["reset"]
 	if strsLen == 1 {
-		return colorCode + AsciiArt(str[0]) + resetColor
+		return colorCode + "\n" + AsciiArt(str[0]) + resetColor + "\n"
 	} else if str[0] == str[1] || !strings.Contains(str[1], str[0]) {
-		return colorCode + AsciiArt(str[1]) + resetColor
+		return colorCode + "\n" + AsciiArt(str[1]) + resetColor + "\n"
 	} else if len(str[0]) >= len(str[1]) {
 		return AsciiArt(str[1])
 	}
