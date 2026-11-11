@@ -55,6 +55,8 @@ func TestAsciiArt(test *testing.T) {
 	strString := testArgs[1]
 	strColor := "--color="
 	slcArgs := []string{"", strColor, strSubString, strString}
+	countPass := 0
+	countFail := 0
 	for i := 0; i < len(slcColorsTypes); i++ {
 		for j := 0; j < len(slcColorsTypes[i]); j++ {
 			strColor = "--color=" + slcColorsTypes[i][j]
@@ -69,9 +71,14 @@ func TestAsciiArt(test *testing.T) {
 			}
 			if Result != Expected {
 				test.Errorf("\n\nexpected:\n'\n%s\n'\n\ngot:\n'\n%s\n'", Expected, Result)
+				countFail++
 			} else {
-				fmt.Println(strColor, "\n", Expected)
+				fmt.Printf("\n%s\n%s\n", strColor, Expected)
+				countPass++
 			}
 		}
 	}
+	fmt.Println("-------------------------")
+	fmt.Printf("Total PASS = %d\nTotal FAIL = %d\n", countPass, countFail)
+	fmt.Println("-------------------------")
 }
