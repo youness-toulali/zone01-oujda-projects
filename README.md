@@ -33,3 +33,13 @@ go run . "--color=#eecc00" "this" "color this"
 ```bash
 go run . "--color=red" "this" "color this"
 ```
+
+## Testing
+
+To run the test suite with custom inputs, pass your target substring and main string after the `-args` flag:
+
+```bash
+go test -args "this" "color this"
+```
+
+> **Note:** Both arguments (substring and main string) are required for the test suite to execute.
