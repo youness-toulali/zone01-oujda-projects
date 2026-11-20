@@ -12,6 +12,23 @@ func sumSlcInt(slcInt []int) (sum int) {
 	}
 	return sum
 }
+func sumSlcFloat64(slc []float64) (sum float64) {
+	for _, n := range slc {
+		sum += n
+	}
+	return sum
+}
+func slcStrToSlcFloat64(slcStr []string) (slcFloat64 []float64, err error) {
+	num := float64(0)
+	for _, s := range slcStr {
+		num, err = strconv.ParseFloat(s, 64)
+		if err != nil {
+			return nil, err
+		}
+		slcFloat64 = append(slcFloat64, num)
+	}
+	return slcFloat64, nil
+}
 func slcStrToSlcInt(slcStr []string) (slcInt []int, err error) {
 	num := 0
 	for _, s := range slcStr {
