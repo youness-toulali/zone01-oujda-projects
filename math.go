@@ -1,6 +1,6 @@
 package main
 
-func Average(slcInt []int) (avg int) {
-	avg = (sumSlcInt(slcInt) / len(slcInt))
+func Average(slc []float64) (avg float64) {
+	avg = (sumSlcFloat64(slc)) / float64(len(slc))
 	return avg
 }
