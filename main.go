@@ -32,7 +32,7 @@ func mathSkills(args []string) {
 		fmt.Println(errSlcNumbers)
 		return
 	}
-	fmt.Printf("Average: %v\n", Average(slcNumbers))
+	fmt.Printf("Average: %v\n", Round(Average(slcNumbers)))
 }
 
 func main() {
