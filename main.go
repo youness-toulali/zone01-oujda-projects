@@ -27,12 +27,12 @@ func mathSkills(args []string) {
 		fmt.Println(errFileLines)
 		return
 	}
-	slcNumbers, errSlcNumbers := slcStrToSlcInt(slcFileLines)
+	slcNumbers, errSlcNumbers := slcStrToSlcFloat64(slcFileLines)
 	if errSlcNumbers != nil {
 		fmt.Println(errSlcNumbers)
 		return
 	}
-	fmt.Printf("Average: %d\n", Average(slcNumbers))
+	fmt.Printf("Average: %v\n", Average(slcNumbers))
 }
 
 func main() {
