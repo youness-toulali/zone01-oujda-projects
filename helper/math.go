@@ -1,7 +1,19 @@
-package main
+package helper
 
+func Variance(slc []float64) (result float64) {
+	if len(slc) == 0 {
+		return 0.0
+	}
+	avg := Average(slc)
+	num := 0.0
+	for _, v := range slc {
+		num = (v - avg)
+		result += (num * num)
+	}
+	return (result / float64(len(slc)))
+}
 func Median(slc []float64) float64 {
-	sorted := sortSlcFloat64(slc, true)
+	sorted := SortSlcFloat64(slc, true)
 	slcLen := len(sorted)
 	middle := slcLen / 2
 	if slcLen%2 != 0 {
@@ -11,7 +23,7 @@ func Median(slc []float64) float64 {
 	return result
 }
 func Average(slc []float64) (avg float64) {
-	avg = (sumSlcFloat64(slc)) / float64(len(slc))
+	avg = (SumSlcFloat64(slc)) / float64(len(slc))
 	return avg
 }
 func Round(num float64) float64 {
