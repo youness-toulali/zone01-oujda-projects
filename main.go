@@ -33,6 +33,7 @@ func mathSkills(args []string) {
 		return
 	}
 	fmt.Printf("Average: %v\n", Round(Average(slcNumbers)))
+	fmt.Printf("Median: %v\n", Round(Median(slcNumbers)))
 }
 
 func main() {
