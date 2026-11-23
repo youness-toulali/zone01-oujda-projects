@@ -6,6 +6,25 @@ import (
 	"strconv"
 )
 
+func copySlcF64(slcF64 []float64) (slc []float64) {
+	slc = make([]float64, 0, len(slcF64))
+	for _, n := range slcF64 {
+		slc = append(slc, n)
+	}
+	return slc
+}
+func sortSlcFloat64(slcF64 []float64, fromSmall bool) (slc []float64) {
+	slc = copySlcF64(slcF64)
+	slcLen := len(slc)
+	for i := 0; i < slcLen; i++ {
+		for j := i + 1; j < slcLen; j++ {
+			if (slc[i] > slc[j] && fromSmall) || (slc[i] < slc[j] && !fromSmall) {
+				slc[i], slc[j] = slc[j], slc[i]
+			}
+		}
+	}
+	return slc
+}
 func sumSlcInt(slcInt []int) (sum int) {
 	for _, n := range slcInt {
 		sum += n
