@@ -1,4 +1,4 @@
-package main
+package helper
 
 import (
 	"bufio"
@@ -6,15 +6,15 @@ import (
 	"strconv"
 )
 
-func copySlcF64(slcF64 []float64) (slc []float64) {
+func CopySlcF64(slcF64 []float64) (slc []float64) {
 	slc = make([]float64, 0, len(slcF64))
 	for _, n := range slcF64 {
 		slc = append(slc, n)
 	}
 	return slc
 }
-func sortSlcFloat64(slcF64 []float64, fromSmall bool) (slc []float64) {
-	slc = copySlcF64(slcF64)
+func SortSlcFloat64(slcF64 []float64, fromSmall bool) (slc []float64) {
+	slc = CopySlcF64(slcF64)
 	slcLen := len(slc)
 	for i := 0; i < slcLen; i++ {
 		for j := i + 1; j < slcLen; j++ {
@@ -25,19 +25,19 @@ func sortSlcFloat64(slcF64 []float64, fromSmall bool) (slc []float64) {
 	}
 	return slc
 }
-func sumSlcInt(slcInt []int) (sum int) {
+func SumSlcInt(slcInt []int) (sum int) {
 	for _, n := range slcInt {
 		sum += n
 	}
 	return sum
 }
-func sumSlcFloat64(slc []float64) (sum float64) {
+func SumSlcFloat64(slc []float64) (sum float64) {
 	for _, n := range slc {
 		sum += n
 	}
 	return sum
 }
-func slcStrToSlcFloat64(slcStr []string) (slcFloat64 []float64, err error) {
+func SlcStrToSlcFloat64(slcStr []string) (slcFloat64 []float64, err error) {
 	num := float64(0)
 	for _, s := range slcStr {
 		num, err = strconv.ParseFloat(s, 64)
@@ -48,7 +48,7 @@ func slcStrToSlcFloat64(slcStr []string) (slcFloat64 []float64, err error) {
 	}
 	return slcFloat64, nil
 }
-func slcStrToSlcInt(slcStr []string) (slcInt []int, err error) {
+func SlcStrToSlcInt(slcStr []string) (slcInt []int, err error) {
 	num := 0
 	for _, s := range slcStr {
 		num, err = strconv.Atoi(s)
@@ -59,7 +59,7 @@ func slcStrToSlcInt(slcStr []string) (slcInt []int, err error) {
 	}
 	return slcInt, nil
 }
-func getFileLines(path string) (slcFileLines []string, err error) {
+func GetFileLines(path string) (slcFileLines []string, err error) {
 	fileLines, fileLinesErr := os.Open(path)
 	if fileLinesErr != nil {
 		///fmt.Println(fileLinesErr)
@@ -206,7 +206,7 @@ func hexToNum(str string) (int64, error) {
 }
 
 // beta
-func splitIndexes(slcIndexes [][]int) (slcResult [][][]int) {
+func SplitIndexes(slcIndexes [][]int) (slcResult [][][]int) {
 	slcTemp := [][]int{}
 	for _, slc := range slcIndexes {
 		if len(slc) == 2 {
@@ -226,7 +226,7 @@ func splitIndexes(slcIndexes [][]int) (slcResult [][][]int) {
 	}
 	return slcResult
 }
-func sumSlcByte(slc []byte) (result int) {
+func SumSlcByte(slc []byte) (result int) {
 	for _, r := range slc {
 		result += int(r)
 	}
