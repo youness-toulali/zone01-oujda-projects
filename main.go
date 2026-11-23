@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	. "mathskills/helper"
 	"os"
 	"strings"
 )
@@ -22,18 +23,21 @@ func mathSkills(args []string) {
 		fmt.Println(errArgs)
 		return
 	}
-	slcFileLines, errFileLines := getFileLines(args[0])
+	slcFileLines, errFileLines := GetFileLines(args[0])
 	if errFileLines != nil {
 		fmt.Println(errFileLines)
 		return
 	}
-	slcNumbers, errSlcNumbers := slcStrToSlcFloat64(slcFileLines)
+	slcNumbers, errSlcNumbers := SlcStrToSlcFloat64(slcFileLines)
 	if errSlcNumbers != nil {
 		fmt.Println(errSlcNumbers)
 		return
+
 	}
 	fmt.Printf("Average: %v\n", Round(Average(slcNumbers)))
 	fmt.Printf("Median: %v\n", Round(Median(slcNumbers)))
+	fmt.Printf("Variance: %v\n", Round(Variance(slcNumbers)))
+	fmt.Printf("Standard Deviation: %v\n", Round(StandardDeviation(slcNumbers)))
 }
 
 func main() {
