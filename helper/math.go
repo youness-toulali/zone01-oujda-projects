@@ -1,5 +1,10 @@
 package helper
 
+import "math"
+
+func StandardDeviation(slc []float64) float64 {
+	return math.Sqrt(Variance(slc))
+}
 func Variance(slc []float64) (result float64) {
 	if len(slc) == 0 {
 		return 0.0
