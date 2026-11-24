@@ -20,7 +20,6 @@ func FormatStrNewLines(str string) []rune {
 			i++
 			continue
 		}
-
 		slcResult = append(slcResult, slcRunes[i])
 	}
 	if slcRunes[slcRunesLen-1] != '\n' {
@@ -57,8 +56,8 @@ func StringToGraphic(strData, GraphicFilePath string) (strResult string) {
 		return
 	}
 	defer GraphicFile.Close()
-	//slcData := FormatStrNewLines(strData)
-	slcData := []rune(strData)
+	slcData := FormatStrNewLines(strData)
+	//slcData := []rune(strData)
 	scanner := bufio.NewScanner(GraphicFile)
 	if scanner.Err() != nil {
 		return scanner.Err().Error()
