@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Ascii art</title>
+        <style>
+            body{
+                background-color: rgb(36, 35, 35);
+                font-family:serif;
+                margin: 44px;
+               color: white;
+            }
+            textarea{
+                background-color: rgb(236, 228, 178);
+                color: rgb(8, 8, 8);
+                max-width: 100%;
+                min-width: 100%;
+                min-height: 1lh;
+                max-height: 10lh;
+            }
+            h1{
+                color: yellow;
+                text-align: center;
+            }
+             h4{
+                color: rgb(240, 106, 128);
+            }
+            .btnConvertText{
+                background-color: rgb(147, 247, 144);
+                border-radius: 4px;
+                border-color: rgb(1, 109, 68);
+                padding: 5px 10px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+            pre{
+                background-color:rgb(47, 56, 63);
+                color :rgb(136, 238, 53);
+                padding: 15px;
+                font-family: monospace;
+                max-width: 100%;
+                overflow-x: auto;
+                display: block;
+                max-height:16lh;
+                overflow-y:auto;
+            }
+            .labels{
+                color: rgb(119, 203, 236);              
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Ascii art generator</h1>
+        <hr>
+        <br>
+        <form action="/" method="post">
+        <label for="bannerStyle" class="labels"><b>Style:</b></label>
+        <br>
+        <input type="radio" id="standard" name="bannerStyle" value="standard" {{if eq .ActiveStyle "standard"}}checked{{end}}>
+        <label for="standard">Standard</label>
+        <br>
+        <input type="radio" id="shadow" name="bannerStyle" value="shadow" {{if eq .ActiveStyle "shadow"}}checked{{end}}>
+        <label for="shadow">Shadow</label>
+        <br>
+        <input type="radio" id="thinkertoy" name="bannerStyle" value="thinkertoy" {{if eq .ActiveStyle "thinkertoy"}}checked{{end}}>
+        <label for="thinkertoy">thinkertoy</label>
+        <br>
+        <br>
+        <label for="textInput" class="labels"><b>Text:</b></label>
+         <br>
+        <textarea name="textInput" id="textInput" placeholder="enter text" rows="4">{{.InputedText}}</textarea>
+        <br><br>
+        <button class="btnConvertText" type="submit">Convert Text</button>
+        </form>
+        <h4>Result:</h4>
+        <pre id="asciiResult">{{.AsciiResult}}</pre>
+        <button id="copyResultBtn" onclick="copyToClipboard()">copy result</button>
+        <script>
+            function copyToClipboard(){
+                const resultText = document.getElementById("asciiResult").innerText
+                if (resultText === ""){
+                    alert("No ascii art result to copy!")
+                    return
+                }
+                navigator.clipboard.writeText(resultText)
+                const btn = document.getElementById("copyResultBtn")
+                btn.innerText = "copied! ✓"
+                btn.style.backgroundColor = "green"
+                setTimeout(() =>{
+                    btn.innerText = "copy result"
+                    btn.style.backgroundColor = ""
+                    
+                }, 2000)
+            }
+        </script>
+    </body>
+</html>
